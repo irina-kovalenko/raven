@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Тренажёр для заучивания «Ворона» Эдгара По в оригинале">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230D0A12'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-style='italic' font-size='70' text-anchor='middle' fill='%23CBA862'%3ER%3C/text%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>The Raven</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Cormorant+SC:wght@500;600&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap">
+<style>
+/* Layout: одна колонка ~860px, как страница старинного тома; липкая полоса вкладок. Две темы — ночная комната и дневной кабинет; переключатель в шапке (data-look).
+   полночный фон с ореолом лампы, текст цвета пергамента, античное золото (рамки, действия) и фиолетовый бархат (рифмы-ключи). */
+:root{
+  --bg:#EEEAE3; --bg-glow:#FFFDF8; --vignette:#DCD5CB; --surface:#FBF9F5; --surface-2:#FFFFFF;
+  --ink:#231B2C; --muted:#6B6171; --line:#D8D0D6; --rule:rgba(120,100,120,.22); --gold-line:#C9B07A; --frame:rgba(185,155,95,.45);
+  --accent:#8C6420; --accent-hover:#A57A2E; --on-accent:#FFFDF7; --accent-soft:#F3EAD6;
+  --lamp:#5D3A92; --lamp-soft:#ECE4F6; --rh-line:rgba(93,58,146,.45);
+  --good:#2B7654; --good-soft:#E2F1E9; --bad:#AE3245; --bad-soft:#F8E3E6;
+  --hdr:rgba(238,234,227,.92); --scrim:rgba(255,255,255,.55); --panel:rgba(255,255,255,.75); --gap-ink:#B7ADB9;
+  --glow:rgba(140,100,32,.10); --shadow:rgba(60,40,30,.25); --sil:#1C1520; --orn:#5E4D3C; --moon:#FFFFFF; --moonface:#FFFDF6; --rose:#5A1828; --rose-line:#2A0C14; --leaf:#363E2E; --leaf-line:#9AA085; --deco-op:.88;
+  color-scheme:light;
+  --f-display:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --f-sc:"Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  --f-poem:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --f-ui:"Spectral", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-look="light"]):not([data-theme="light"]){
+  --bg:#0D0A12; --bg-glow:#2A1D3B; --vignette:#07050A; --surface:#16111E; --surface-2:#1D1627;
+  --ink:#ECE3CF; --muted:#A99DAE; --line:#3B2F45; --rule:rgba(59,47,69,.6); --gold-line:#6E5A35; --frame:rgba(110,90,53,.45);
+  --accent:#CBA862; --accent-hover:#DDBE7C; --on-accent:#1A1309; --accent-soft:#2A2218;
+  --lamp:#BDA0EA; --lamp-soft:#2A1F3B; --rh-line:rgba(189,160,234,.55);
+  --good:#9BCFA8; --good-soft:#17271E; --bad:#E79696; --bad-soft:#2E1619;
+  --hdr:rgba(13,10,18,.92); --scrim:rgba(13,10,18,.35); --panel:rgba(22,17,30,.82); --gap-ink:#5E5068;
+  --glow:rgba(203,168,98,.18); --shadow:rgba(0,0,0,.8); --sil:#030205; --orn:#7D6842; --moon:#4B3F5A; --moonface:#433852; --rose:#3B0B17; --rose-line:#94475A; --leaf:#262F20; --leaf-line:#5F6C51; --deco-op:.95;
+  color-scheme:dark; }}
+:root[data-theme="dark"]:not([data-look="light"]), :root[data-look="dark"]{
+  --bg:#0D0A12; --bg-glow:#2A1D3B; --vignette:#07050A; --surface:#16111E; --surface-2:#1D1627;
+  --ink:#ECE3CF; --muted:#A99DAE; --line:#3B2F45; --rule:rgba(59,47,69,.6); --gold-line:#6E5A35; --frame:rgba(110,90,53,.45);
+  --accent:#CBA862; --accent-hover:#DDBE7C; --on-accent:#1A1309; --accent-soft:#2A2218;
+  --lamp:#BDA0EA; --lamp-soft:#2A1F3B; --rh-line:rgba(189,160,234,.55);
+  --good:#9BCFA8; --good-soft:#17271E; --bad:#E79696; --bad-soft:#2E1619;
+  --hdr:rgba(13,10,18,.92); --scrim:rgba(13,10,18,.35); --panel:rgba(22,17,30,.82); --gap-ink:#5E5068;
+  --glow:rgba(203,168,98,.18); --shadow:rgba(0,0,0,.8); --sil:#030205; --orn:#7D6842; --moon:#4B3F5A; --moonface:#433852; --rose:#3B0B17; --rose-line:#94475A; --leaf:#262F20; --leaf-line:#5F6C51; --deco-op:.95;
+  color-scheme:dark; }
+
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  background:
+    radial-gradient(900px 520px at 50% -140px, var(--bg-glow) 0%, transparent 70%),
+    radial-gradient(1400px 900px at 50% 120%, var(--vignette) 0%, transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--f-ui);font-weight:300;font-size:16px;line-height:1.55;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main.wrap{padding-block:28px 96px}
+b,strong{font-weight:400;color:var(--accent)}
+
+/* шапка */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(var(--bg) 70%, var(--hdr));backdrop-filter:blur(6px)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:18px;text-align:center;position:relative}
+#lookBtn{position:absolute;right:0;top:14px;font-size:14px;padding:5px 10px}
+@media (max-width:520px){ #lookBtn{top:8px;padding:4px 8px;font-size:13px} }
+.brand .by{font-family:var(--f-sc);font-size:13px;letter-spacing:.32em;color:var(--accent);text-transform:lowercase}
+.brand h1{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:64px;line-height:.95;margin:2px 0 4px;letter-spacing:.005em;color:var(--ink);text-shadow:0 1px 0 var(--glow),0 0 34px var(--glow);display:flex;align-items:center;gap:18px}
+.brand h1::before,.brand h1::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--accent));flex:none}
+.brand h1::after{transform:scaleX(-1)}
+.brand h1 span{font-style:normal;font-family:var(--f-sc);font-size:.42em;letter-spacing:.24em;color:var(--muted);vertical-align:middle;margin-left:.4em}
+.brand small{color:var(--muted);font-size:13px;font-style:italic}
+nav.tabs{display:flex;justify-content:center;gap:2px;overflow-x:auto;padding-block:10px 0;scrollbar-width:none;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--gold-line),transparent) 1}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);padding:8px 12px 10px;font-family:var(--f-sc);font-weight:500;font-size:17px;letter-spacing:.08em;border-bottom:1px solid transparent;transition:color .2s}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible,button:focus-visible,.chip:focus-visible,a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+@media (max-width:560px){ nav.tabs{justify-content:flex-start} }
+
+/* типографика */
+h2{font-family:var(--f-display);font-weight:500;font-size:32px;line-height:1.1;margin:0;text-wrap:balance;color:var(--ink)}
+h3{font-family:var(--f-sc);font-size:15px;letter-spacing:.16em;color:var(--accent);font-weight:500;margin:0;text-transform:lowercase}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+.section{display:flex;flex-direction:column;gap:14px;padding-block:34px 8px;position:relative}
+.section:first-child{padding-top:0}
+.section:not(:first-child)::before{content:"❦";display:block;text-align:center;color:var(--accent);font-size:20px;line-height:1;margin-bottom:18px;
+  background:linear-gradient(90deg,transparent,var(--gold-line) 30%,transparent 46%,transparent 54%,var(--gold-line) 70%,transparent) center/100% 1px no-repeat}
+.muted{color:var(--muted)}
+.lead{color:var(--muted);max-width:60ch;font-size:16.5px}
+.card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--gold-line);border-radius:3px;padding:22px;
+  box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--frame),0 24px 60px -30px var(--shadow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+
+/* кнопки */
+button,.btn{font-family:var(--f-sc);font-size:16px;letter-spacing:.06em;font-weight:500;cursor:pointer;border-radius:2px;border:1px solid var(--gold-line);background:transparent;color:var(--ink);padding:8px 16px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,background .2s,color .2s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:hover{background:var(--accent-hover);color:var(--on-accent)}
+button.ghost{border-color:transparent;color:var(--muted)}
+button.ghost:hover{color:var(--accent);border-color:transparent}
+button:disabled{opacity:.55;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--f-display);font-size:18px;font-variant-numeric:lining-nums tabular-nums;min-width:38px;height:38px;justify-content:center;padding:0 8px;border-radius:50%;letter-spacing:0}
+.chip.known{border-color:var(--gold-line);color:var(--ink)}
+.chip.new{border-style:dashed;border-color:var(--lamp);color:var(--lamp)}
+.chip.ahead{color:var(--muted);border-color:var(--line);opacity:.6}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);opacity:1}
+.seg{display:inline-flex;border:1px solid var(--gold-line);border-radius:2px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line);padding:7px 12px;font-size:15px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+
+.pill{display:inline-block;font-family:var(--f-sc);font-size:14px;letter-spacing:.1em;padding:1px 10px;border-radius:2px;white-space:nowrap;text-transform:lowercase}
+.pill.known{color:var(--accent);border:1px solid var(--gold-line)}
+.pill.due{background:var(--lamp-soft);color:var(--lamp);border:1px solid var(--rh-line)}
+.pill.new{color:var(--lamp);border:1px dashed var(--lamp)}
+.pill.ahead{color:var(--muted);border:1px solid var(--line)}
+
+/* стихи */
+.poem{font-family:var(--f-poem);font-size:21px;line-height:1.5;font-weight:500}
+.poem .ln{display:grid;grid-template-columns:22px 1fr auto;gap:4px 12px;padding:7px 0;border-bottom:1px solid var(--rule);align-items:start}
+.poem .ln:last-child{border-bottom:0}
+.poem .ln .no{font-family:var(--f-display);font-style:italic;font-size:14px;color:var(--muted);padding-top:5px;font-variant-numeric:lining-nums}
+.poem .ln .tx{min-width:0}
+.poem .ln:first-child .en::first-letter{font-family:var(--f-display);font-size:2.6em;line-height:.8;float:left;margin:4px 8px 0 0;color:var(--accent);font-weight:500}
+.poem .ln.indent .en{padding-left:2em}
+.poem .ru{font-family:var(--f-ui);font-style:italic;font-weight:300;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.poem .refrain .en{font-style:italic;color:var(--accent)}
+mark.rh{background:none;color:var(--lamp);border-bottom:1px solid var(--rh-line);padding:0 1px}
+.say{border:0;background:transparent;color:var(--muted);padding:4px 6px;font-size:13px;font-family:var(--f-ui)}
+.say:hover{color:var(--accent)}
+.quote{font-family:var(--f-poem);font-size:23px;font-weight:500;font-style:italic;line-height:1.45;border-left:1px solid var(--accent);padding:4px 0 4px 18px;white-space:pre-line;color:var(--ink)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.meta > div{min-width:0}
+.k{font-family:var(--f-sc);font-size:14px;letter-spacing:.14em;color:var(--accent);margin-bottom:4px;text-transform:lowercase}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 22px;font-size:15px}
+.vocab div{min-width:0;color:var(--muted)}
+.vocab b{font-family:var(--f-poem);font-weight:500;font-style:italic;font-size:19px;color:var(--ink)}
+
+/* каркас */
+.ladder{display:flex;flex-direction:column}
+.ladder .step{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,auto);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule)}
+.ladder .num{font-family:var(--f-display);font-style:italic;color:var(--accent);font-size:18px;font-variant-numeric:lining-nums}
+.ladder .en{font-family:var(--f-poem);font-style:italic;font-weight:500;font-size:20px}
+.ladder .hint{font-size:14px;color:var(--lamp);text-align:right;font-style:italic}
+.stz{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:16px 4px;border:0;border-bottom:1px solid var(--rule);cursor:pointer;text-align:left;background:none;border-radius:0;width:100%;color:inherit;font-family:var(--f-ui);font-size:16px;letter-spacing:0;font-weight:300}
+.stz:hover{background:linear-gradient(90deg,var(--accent-soft),transparent);color:inherit}
+.stz .n{font-family:var(--f-display);font-size:34px;line-height:.9;font-weight:500;color:var(--accent);text-align:center;font-variant-numeric:lining-nums}
+.stz .sc{font-family:var(--f-display);font-size:20px;font-weight:600;color:var(--ink)}
+.stz .fl{font-family:var(--f-poem);font-size:17px;color:var(--muted);font-style:italic}
+.stz .keys{font-size:14px;color:var(--lamp);font-style:italic}
+.chain{font-family:var(--f-poem);font-style:italic;font-weight:500;font-size:21px;line-height:2;color:var(--ink)}
+.chain span{white-space:nowrap}
+.chain em{color:var(--accent);font-style:normal;font-size:13px;font-family:var(--f-sc);margin:0 4px 0 2px;vertical-align:super}
+ol.method{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:62ch;color:var(--muted)}
+ol.method li::marker{font-family:var(--f-display);font-style:italic;color:var(--accent)}
+ol.method b{color:var(--ink);font-weight:400}
+.settings{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.stepper{display:inline-flex;align-items:center;gap:10px}
+.stepper output{font-family:var(--f-display);font-size:34px;font-weight:500;min-width:2ch;text-align:center;color:var(--accent);font-variant-numeric:lining-nums}
+label.check{display:inline-flex;gap:8px;align-items:center;cursor:pointer;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.today{display:flex;flex-direction:column;gap:14px}
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+@media (max-width:600px){ .routine{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.routine a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;padding:14px;border:1px solid var(--line);border-radius:2px;background:var(--panel);min-width:0;transition:border-color .2s,transform .2s}
+.routine a:hover{border-color:var(--accent);transform:translateY(-1px)}
+.routine a b{font-family:var(--f-display);font-weight:600;font-size:21px;color:var(--ink)}
+.routine a span{font-size:14px;color:var(--muted);line-height:1.4}
+.routine a i{font-style:normal;font-family:var(--f-sc);letter-spacing:.12em;font-size:13px;color:var(--accent)}
+
+/* различение */
+.progress{height:1px;background:var(--line)}
+.progress i{display:block;height:100%;background:var(--accent);box-shadow:0 0 8px var(--accent);transition:width .4s}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;text-align:left;font-family:var(--f-poem);font-size:20px;font-weight:500;letter-spacing:0;line-height:1.4;padding:12px 16px;display:block;border-color:var(--line);background:var(--scrim)}
+.opt:hover{color:var(--ink)}
+.opt.ui{font-family:var(--f-display);font-size:19px}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt small{display:block;font-family:var(--f-ui);font-weight:300;font-style:italic;font-size:13px;color:var(--muted);margin-top:3px}
+.explain{border-radius:2px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15.5px;border:1px solid}
+.explain.ok{background:var(--good-soft);border-color:rgba(155,207,168,.35)}
+.explain.no{background:var(--bad-soft);border-color:rgba(231,150,150,.35)}
+.explain b.t{color:var(--good);font-family:var(--f-display);font-size:20px;font-weight:600}
+.explain.no b.t{color:var(--bad)}
+.tag{font-family:var(--f-sc);font-size:15px;letter-spacing:.18em;color:var(--accent);text-transform:lowercase}
+.score{font-family:var(--f-display);font-style:italic;font-size:72px;font-weight:500;line-height:1;color:var(--accent);font-variant-numeric:lining-nums}
+
+/* вспомнить */
+.rline{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:9px 0;border:0;border-bottom:1px solid var(--rule);cursor:pointer;font-family:var(--f-poem);font-size:21px;font-weight:500;letter-spacing:0;line-height:1.5;text-align:left;background:none;border-radius:0;width:100%;color:inherit}
+.rline:hover{color:var(--ink)}
+.rline:last-child{border-bottom:0}
+.rline .no{font-family:var(--f-display);font-style:italic;font-size:14px;color:var(--muted);padding-top:5px}
+.rline .gap{color:var(--gap-ink);letter-spacing:.04em}
+.rline.open .tx{color:var(--accent)}
+.ctx{font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-style:italic}
+.ctx .q{font-family:var(--f-poem);font-weight:500;font-size:19px;color:var(--ink)}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grades button{justify-content:center;flex-direction:column;gap:2px;padding:12px 6px;text-align:center}
+.grades button small{font-family:var(--f-ui);font-size:12px;letter-spacing:0;color:var(--muted);font-weight:300;font-style:italic}
+
+/* собрать */
+.slots{display:flex;flex-direction:column;gap:6px;min-height:40px}
+.slot{font-family:var(--f-poem);font-size:19px;font-weight:500;padding:8px 14px;border-radius:2px;background:var(--good-soft);border:1px solid rgba(155,207,168,.4)}
+.slot.empty{background:transparent;border:1px dashed var(--line);color:var(--muted);font-family:var(--f-ui);font-style:italic;font-size:14px;font-weight:300}
+.bank{display:flex;flex-direction:column;gap:8px}
+.bank button{font-family:var(--f-poem);font-size:19px;font-weight:500;letter-spacing:0;text-align:left;display:block;width:100%;line-height:1.4;border-color:var(--line);background:var(--scrim)}
+.bank button:hover{color:var(--ink);border-color:var(--accent)}
+.bank button.rejected{text-decoration:line-through;opacity:.4;border-style:dashed}
+.bank button.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.msg{font-size:15.5px;min-height:24px;font-style:italic}
+.msg.no{color:var(--bad)} .msg.ok{color:var(--good)}
+
+/* плеер */
+.player{border:1px solid var(--gold-line);border-radius:3px;background:linear-gradient(180deg,var(--surface-2),var(--surface));padding:14px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--frame)}
+.pl-controls{display:flex;align-items:center;gap:8px}
+.pl-btn{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;border-color:var(--line);color:var(--ink);flex:none}
+.pl-btn svg{width:16px;height:16px;fill:currentColor}
+.pl-main{width:54px;height:54px;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pl-main:hover{background:var(--accent-hover);color:var(--on-accent);border-color:var(--accent-hover)}
+.pl-main svg{width:22px;height:22px}
+.pl-info{display:flex;flex-direction:column;min-width:0;flex:1;margin-left:6px}
+.pl-title{font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.1}
+.pl-status{font-size:13.5px;color:var(--muted);font-style:italic}
+.pl-loop[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.pl-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.pl-seg{display:flex;flex-direction:column;gap:5px;padding:6px 0 0;border:0;background:none;align-items:stretch;border-radius:0;min-width:0}
+.pl-seg:hover{background:none}
+.pl-seg i{display:block;height:5px;background:var(--line);border-radius:3px;transition:background .2s,box-shadow .2s}
+.pl-seg span{font-family:var(--f-display);font-style:italic;font-size:14px;color:var(--muted);text-align:center;letter-spacing:0}
+.pl-seg:hover i{background:var(--gold-line)}
+.pl-seg.done i{background:var(--accent);opacity:.75}
+.pl-seg.cur i{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.pl-seg.cur span{color:var(--accent)}
+.pl-seg.cur.paused i{box-shadow:none;opacity:.55}
+.pl-speed{display:flex;gap:4px;flex-wrap:wrap}
+.pl-speed button{font-size:14px;padding:3px 10px;border-color:transparent;color:var(--muted)}
+.pl-speed button[aria-pressed="true"]{color:var(--accent);border-color:var(--gold-line)}
+.poem .ln{transition:background .25s}
+.poem .ln.playing{background:linear-gradient(90deg,var(--accent-soft),transparent 85%);box-shadow:inset 2px 0 0 var(--accent)}
+@media (max-width:520px){ .pl-btn{width:36px;height:36px} .pl-main{width:48px;height:48px} .pl-title{font-size:18px} }
+/* всплывающий перевод слова */
+.tip{position:relative;cursor:help;outline:none}
+.tip.rh{color:var(--lamp);border-bottom:1px solid var(--rh-line)}
+.tip.vw{border-bottom:1px dotted var(--muted)}
+.tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);background:var(--surface-2);color:var(--ink);border:1px solid var(--accent);padding:6px 11px;border-radius:2px;font-family:var(--f-ui);font-style:normal;font-weight:400;font-size:14.5px;line-height:1.3;letter-spacing:0;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30;box-shadow:0 12px 26px -10px var(--shadow)}
+.tip::before{content:"";position:absolute;left:50%;bottom:calc(100% + 6px);width:8px;height:8px;background:var(--surface-2);border-right:1px solid var(--accent);border-bottom:1px solid var(--accent);transform:translate(-50%,4px) rotate(45deg);opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;z-index:31}
+.tip:hover::after,.tip:focus::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.tip:hover::before,.tip:focus::before{opacity:1;visibility:visible;transform:translate(-50%,0) rotate(45deg)}
+.tip:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--surface-2);color:var(--ink);border:1px solid var(--accent);padding:12px 18px;border-radius:2px;font-size:15px;font-style:italic;z-index:20;max-width:calc(100% - 32px);box-shadow:0 18px 40px -12px var(--shadow)}
+.pl-label{font-family:var(--f-display);font-style:italic;font-size:17px;color:var(--muted)}
+a.btn.primary-link{border-color:var(--accent);color:var(--accent)}
+a.btn.primary-link:hover{background:var(--accent);color:var(--on-accent)}
+details.voice{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+details.voice summary{cursor:pointer;font-family:var(--f-sc);font-size:16px;letter-spacing:.06em;color:var(--muted)}
+details.voice summary:hover{color:var(--accent)}
+details.voice label{color:var(--muted)}
+details.voice input:not([type=range]),details.voice select{font:inherit;font-size:15px;background:var(--surface);color:var(--ink);border:1px solid var(--gold-line);border-radius:2px;padding:6px 8px;max-width:100%}
+details.voice select{min-width:0;flex:1 1 220px}
+input[type=range]{accent-color:var(--accent)}
+.wcard{font-family:var(--f-ui);font-size:26px;line-height:1.3;text-align:center;padding:26px 12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.wcard.en{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:44px;color:var(--accent)}
+/* готические поля в духе гравюры: стрельчатое окно с вороном слева, пинакль и шиповник справа */
+.deco{position:fixed;top:0;height:100vh;z-index:6;pointer-events:none;display:none;opacity:var(--deco-op)}
+.deco svg{display:block;width:100%;height:100%}
+.deco-left{left:0;width:min(320px, calc((100vw - 860px)/2))}
+.deco-right{right:0;width:min(290px, calc((100vw - 860px)/2))}
+@media (min-width:1140px){ .deco{display:block} }
+.k-line{fill:none;stroke:var(--orn);stroke-width:1.1}
+.deco-left .k-frame{fill:url(#hatchL);stroke:var(--orn);stroke-width:1.1}
+.deco-right .k-frame{fill:url(#hatchR);stroke:var(--orn);stroke-width:1.1}
+.k-frame-ring{fill:none;stroke:var(--orn);stroke-width:6;opacity:.3}
+.k-stone{fill:var(--orn)}
+.k-hatch{stroke:var(--orn);stroke-width:.7;opacity:.55}
+.k-lead{fill:none;stroke:var(--orn);stroke-width:.8;opacity:.55}
+.k-moon-0{stop-color:var(--moon);stop-opacity:.95}
+.k-moon-1{stop-color:var(--moon);stop-opacity:.45}
+.k-moon-2{stop-color:var(--moon);stop-opacity:0}
+.k-moonface{fill:var(--moonface);opacity:.7}
+.k-gold{fill:var(--accent)}
+.k-sil{fill:var(--sil)}
+.k-engrave{fill:none;stroke:var(--orn);stroke-width:1.4;opacity:.8;stroke-linecap:round}
+.k-rose{fill:var(--rose)}
+.k-rose-hatch{stroke:var(--rose-line);stroke-width:.8}
+.k-rose-line{fill:none;stroke:var(--rose-line);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.k-leaf{fill:var(--leaf)}
+.k-leaf-line{fill:none;stroke:var(--leaf-line);stroke-width:.8}
+.k-stem{fill:none;stroke:var(--leaf);stroke-width:3.4;stroke-linecap:round}
+.k-thin{stroke-width:2}
+.k-thorn{fill:var(--leaf)}
+header.top{z-index:5} main.wrap{position:relative;z-index:1}
+main.wrap > *{animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){
+  .brand h1{font-size:48px;gap:10px} .brand h1::before,.brand h1::after{width:28px} .brand h1 span{display:none}
+  h2{font-size:28px}
+  .poem{font-size:19px} .quote{font-size:20px} .opt{font-size:18px} .rline{font-size:19px} .bank button,.slot{font-size:17.5px}
+  .card{padding:16px}
+  .ladder .step{grid-template-columns:26px minmax(0,1fr)} .ladder .hint{grid-column:2;text-align:left}
+  .grades button{font-size:14px}
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="by">edgar allan poe · mdcccxlv</span><h1>The Raven</h1><small id="hdrStat"></small><button id="lookBtn" aria-label="Сменить тему">☀&#xFE0E; Светлая</button></div>
+    <nav class="tabs" aria-label="Разделы">
+      <a href="#map">Каркас</a>
+      <a href="#read">Текст</a>
+      <a href="#drill">Различение</a>
+      <a href="#recall">Вспомнить</a>
+      <a href="#build">Собрать</a>
+      <a href="#words">Слова</a>
+    </nav>
+  </div>
+</header>
+<div class="deco deco-left" aria-hidden="true">
+<svg viewBox="0 0 300 900" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <pattern id="hatchL" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" class="k-hatch"/></pattern>
+    <pattern id="hatchL2" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="3" class="k-hatch"/></pattern>
+    <pattern id="lattice" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect x="0" y="0" width="26" height="26" class="k-lead"/></pattern>
+    <radialGradient id="moonL" cx="62%" cy="44%" r="60%">
+      <stop offset="0" class="k-moon-0"/><stop offset=".35" class="k-moon-1"/><stop offset="1" class="k-moon-2"/>
+    </radialGradient>
+    <clipPath id="glass"><path d="M72,760 L72,300 A156,156 0 0,1 150,165 A156,156 0 0,1 228,300 L228,760 Z"/></clipPath>
+  </defs>
+
+  <!-- капельник (hood mould) с упорами -->
+  <path class="k-line" d="M44,300 A196,196 0 0,1 150,126 A196,196 0 0,1 256,300"/>
+  <path class="k-line" d="M38,300 A202,202 0 0,1 150,120 A202,202 0 0,1 262,300"/>
+  <path class="k-stone" d="M32,300 h18 v14 c0,8 -18,8 -18,0 Z M250,300 h18 v14 c0,8 -18,8 -18,0 Z"/>
+  <!-- финиаль -->
+  <path class="k-line" d="M150,120 L150,84"/>
+  <g transform="translate(150,74)"><circle r="7" class="k-line"/><circle cx="0" cy="-9" r="5" class="k-line"/><circle cx="-9" cy="0" r="5" class="k-line"/><circle cx="9" cy="0" r="5" class="k-line"/></g>
+
+  <!-- стекло: лунный свет и свинцовая решётка -->
+  <g clip-path="url(#glass)">
+    <rect x="60" y="150" width="180" height="620" fill="url(#moonL)"/>
+    <circle cx="176" cy="410" r="40" class="k-moonface"/>
+    <rect x="60" y="150" width="180" height="620" fill="url(#lattice)"/>
+  </g>
+
+  <!-- каменная рама со штриховкой -->
+  <path class="k-frame" fill-rule="evenodd" d="M60,760 L60,300 A180,180 0 0,1 150,144 A180,180 0 0,1 240,300 L240,760 Z M72,760 L72,300 A156,156 0 0,1 150,165 A156,156 0 0,1 228,300 L228,760 Z"/>
+  <!-- средник и две стрельчатые ланцеты -->
+  <rect x="146" y="352" width="8" height="408" class="k-frame"/>
+  <path class="k-line" d="M72,360 A78,78 0 0,1 111,292 A78,78 0 0,1 150,360 A78,78 0 0,1 189,292 A78,78 0 0,1 228,360"/>
+  <path class="k-line" d="M80,360 A70,70 0 0,1 111,300 A70,70 0 0,1 142,360 M158,360 A70,70 0 0,1 189,300 A70,70 0 0,1 220,360"/>
+  <!-- трилистники в ланцетах -->
+  <g class="k-line">
+    <circle cx="111" cy="322" r="7"/><circle cx="104" cy="332" r="7"/><circle cx="118" cy="332" r="7"/>
+    <circle cx="189" cy="322" r="7"/><circle cx="182" cy="332" r="7"/><circle cx="196" cy="332" r="7"/>
+  </g>
+  <!-- розетка-четырёхлистник в навершии -->
+  <g transform="translate(150,232)">
+    <circle r="40" class="k-frame-ring"/>
+    <circle r="34" class="k-line"/>
+    <g class="k-line"><circle cx="0" cy="-15" r="15"/><circle cx="15" cy="0" r="15"/><circle cx="0" cy="15" r="15"/><circle cx="-15" cy="0" r="15"/></g>
+    <circle r="4" class="k-gold"/>
+  </g>
+
+  <!-- подоконник и кронштейны -->
+  <path class="k-frame" d="M36,760 H264 V776 H36 Z"/>
+  <path class="k-line" d="M30,776 H270"/>
+  <path class="k-frame" d="M56,776 h22 v10 c0,16 -22,16 -22,0 Z M222,776 h22 v10 c0,16 -22,16 -22,0 Z"/>
+  <g class="k-line"><path d="M90,790 q60,30 120,0"/><path d="M110,804 q40,18 80,0"/></g>
+
+  <!-- ворон на подоконнике, гравировка (крупнее) -->
+  <g transform="translate(86,511) scale(.95)">
+    <path class="k-sil" d="M118,52 C126,43 143,43 151,52 L183,63 L154,68 C152,76 147,82 143,88 C162,112 170,142 162,172 C156,194 141,208 125,216 L131,262 L124,262 L117,222 L109,224 L111,262 L103,262 L100,224 C90,224 79,228 69,238 L28,280 L33,265 L19,272 L57,228 C65,216 73,202 77,188 C69,171 71,151 81,133 C91,115 103,101 107,85 C105,72 110,60 118,52 Z"/>
+    <g class="k-engrave">
+      <path d="M86,142 C102,162 116,184 124,208"/><path d="M92,132 C108,152 122,174 130,198"/><path d="M98,124 C114,144 128,164 136,188"/>
+      <path d="M104,118 C118,136 132,154 140,176"/>
+      <path d="M82,156 C94,172 104,190 110,210"/><path d="M80,170 C90,184 98,198 102,214"/>
+      <path d="M120,96 C132,100 140,112 142,124"/><path d="M126,74 C134,78 140,84 142,90"/>
+      <path d="M60,236 L40,262"/><path d="M66,232 L46,258"/><path d="M72,228 L54,252"/>
+      <path d="M151,52 L183,63 L154,68"/><path d="M154,60 L176,63"/>
+    </g>
+    <circle cx="137" cy="57" r="3" class="k-gold"/>
+  </g>
+</svg>
+</div>
+<div class="deco deco-right" aria-hidden="true">
+<svg viewBox="0 0 240 900" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <pattern id="hatchR" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" class="k-hatch"/></pattern>
+    <pattern id="hatchRose" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="3" class="k-rose-hatch"/></pattern>
+    <g id="eRose">
+      <path class="k-rose" d="M-25,6 C-27,-12 -12,-25 4,-24 C19,-23 28,-10 26,5 C24,17 12,25 -2,25 C-15,24 -23,17 -25,6 Z"/>
+      <path fill="url(#hatchRose)" d="M-25,6 C-23,17 -15,24 -2,25 C12,25 24,17 26,5 C14,14 -12,14 -25,6 Z"/>
+      <g class="k-rose-line">
+        <path d="M-25,6 C-27,-12 -12,-25 4,-24 C19,-23 28,-10 26,5 C24,17 12,25 -2,25 C-15,24 -23,17 -25,6 Z"/>
+        <path d="M-19,-6 C-15,-18 -1,-22 11,-18"/>
+        <path d="M-16,3 C-17,-10 -4,-17 7,-14 C15,-11 18,-3 15,5"/>
+        <path d="M-9,5 C-10,-4 -1,-9 5,-7 C11,-5 11,2 7,6 C3,9 -4,8 -6,4"/>
+        <path d="M-2,1 C-3,-2 2,-3 2,0"/>
+        <path d="M-20,12 C-11,20 9,20 18,10"/>
+        <path d="M-12,15 C-4,19 6,18 12,13"/>
+      </g>
+      <g class="k-rose-line">
+        <path d="M-10,24 L-16,34 L-4,27"/><path d="M8,24 L14,34 L3,27"/><path d="M0,25 L0,36"/>
+      </g>
+    </g>
+    <g id="eLeaf">
+      <path class="k-leaf" d="M0,0 C6,-8 14,-11 22,-10 C28,-9 34,-5 38,0 C34,5 28,9 22,10 C14,11 6,8 0,0 Z"/>
+      <g class="k-leaf-line"><path d="M0,0 L36,0"/><path d="M10,0 L16,-6 M18,0 L24,-7 M26,0 L31,-5 M10,0 L16,6 M18,0 L24,7 M26,0 L31,5"/></g>
+    </g>
+    <g id="eBud">
+      <path class="k-rose" d="M0,-16 C9,-9 9,3 0,8 C-9,3 -9,-9 0,-16 Z"/>
+      <path class="k-rose-line" d="M0,-16 C9,-9 9,3 0,8 C-9,3 -9,-9 0,-16 Z M0,-12 C-3,-4 -2,2 0,6"/>
+      <path class="k-leaf-line" d="M0,8 C-6,4 -9,-2 -10,-8 M0,8 C6,4 9,-2 10,-8"/>
+    </g>
+  </defs>
+
+  <!-- шпиль-пинакль с крокетами -->
+  <path class="k-frame" d="M132,176 L150,40 L168,176 Z"/>
+  <g class="k-line">
+    <path d="M141,108 c-10,-2 -12,-10 -6,-12"/><path d="M137,138 c-10,-2 -12,-10 -6,-12"/><path d="M145,78 c-9,-2 -11,-9 -5,-11"/>
+    <path d="M159,108 c10,-2 12,-10 6,-12"/><path d="M163,138 c10,-2 12,-10 6,-12"/><path d="M155,78 c9,-2 11,-9 5,-11"/>
+  </g>
+  <g transform="translate(150,30)" class="k-line"><circle r="6"/><circle cy="-8" r="4"/><circle cx="-8" r="4"/><circle cx="8" r="4"/></g>
+  <!-- капитель, ствол колонны, база -->
+  <path class="k-frame" d="M126,176 H174 V190 H126 Z M132,190 H168 L164,204 H136 Z"/>
+  <path class="k-frame" d="M138,204 H162 V856 H138 Z"/>
+  <g class="k-line"><path d="M144,214 V846"/><path d="M156,214 V846"/><path d="M134,420 H166 M134,428 H166"/><path d="M134,640 H166 M134,648 H166"/></g>
+  <path class="k-frame" d="M132,856 H168 L174,872 H126 Z M120,872 H180 V888 H120 Z"/>
+
+  <!-- шиповник, обвивающий колонну -->
+  <path class="k-stem" d="M206,900 C120,830 196,770 150,700 C104,630 210,590 168,505 C130,428 92,392 150,320 C192,268 206,226 168,196"/>
+  <path class="k-stem k-thin" d="M168,505 C196,480 214,470 226,448"/><path class="k-stem k-thin" d="M150,700 C120,690 96,690 76,700"/><path class="k-stem k-thin" d="M150,320 C120,300 100,292 80,296"/>
+  <g class="k-thorn">
+    <path d="M181,846 l-8,-8 l10,2 Z"/><path d="M178,752 l9,-6 l-4,9 Z"/><path d="M136,676 l-9,-4 l8,7 Z"/><path d="M160,620 l9,-6 l-3,10 Z"/>
+    <path d="M190,560 l9,-2 l-7,7 Z"/><path d="M150,462 l-9,-3 l7,8 Z"/><path d="M122,400 l-8,-5 l8,8 Z"/><path d="M168,300 l9,-5 l-4,9 Z"/><path d="M196,236 l9,0 l-7,6 Z"/>
+  </g>
+  <use href="#eLeaf" transform="translate(186,800) rotate(-30)"/>
+  <use href="#eLeaf" transform="translate(150,700) rotate(200)"/>
+  <use href="#eLeaf" transform="translate(196,610) rotate(-20)"/>
+  <use href="#eLeaf" transform="translate(150,470) rotate(195)"/>
+  <use href="#eLeaf" transform="translate(116,380) rotate(160)"/>
+  <use href="#eLeaf" transform="translate(186,270) rotate(-35)"/>
+  <use href="#eRose" transform="translate(76,700) scale(1.05) rotate(-8)"/>
+  <use href="#eRose" transform="translate(226,446) scale(.95) rotate(14)"/>
+  <use href="#eRose" transform="translate(80,296) scale(1.15) rotate(-14)"/>
+  <use href="#eRose" transform="translate(196,566) scale(.75) rotate(20)"/>
+  <use href="#eBud" transform="translate(170,190) rotate(-18)"/>
+  <use href="#eBud" transform="translate(206,880) rotate(16)"/>
+  <!-- опавший лепесток -->
+  <path class="k-rose" d="M54,520 c6,-7 15,-5 15,1 c-2,7 -11,7 -15,-1 Z"/>
+  <path class="k-rose-line" d="M54,520 c6,-7 15,-5 15,1 c-2,7 -11,7 -15,-1 Z"/>
+</svg>
+</div>
+<main class="wrap" id="app"></main>
+<div id="toast" hidden></div>
+
+<script>
+/* ---------- Текст поэмы (Э. А. По, 1845, общественное достояние) + подстрочник ---------- */
+const S = [
+{scene:"Полночь. Стук в дверь", key:"dreary · weary", hl:["dreary","weary","napping","tapping","rapping"], hint:"только гость",
+ en:["Once upon a midnight dreary, while I pondered, weak and weary,","Over many a quaint and curious volume of forgotten lore—","While I nodded, nearly napping, suddenly there came a tapping,","As of some one gently rapping, rapping at my chamber door.","“’Tis some visitor,” I muttered, “tapping at my chamber door—","Only this and nothing more.”"],
+ ru:["Однажды в тоскливую полночь, пока я размышлял, слабый и усталый,","над множеством старинных и диковинных томов забытой премудрости, —","пока я клевал носом, почти засыпая, вдруг раздался стук,","будто кто-то тихо стучал, стучал в дверь моей комнаты.","«Это какой-то гость, — пробормотал я, — стучит в дверь моей комнаты —","только это, и ничего больше».",],
+ vocab:[["dreary","тоскливый, мрачный"],["ponder","размышлять"],["quaint","старинный, причудливый"],["lore","предания, учёность"],["nod","клевать носом"],["rap / tap","стучать"],["chamber","комната, покои"],["mutter","бормотать"]],
+ bridge:"Стук → герой вспоминает, когда это было: «Ah, distinctly I remember…»"},
+{scene:"Декабрь. Тоска по Ленор", key:"remember · December", hl:["remember","December","morrow","borrow","sorrow"], hint:"Ленор (единственное evermore)",
+ en:["Ah, distinctly I remember it was in the bleak December;","And each separate dying ember wrought its ghost upon the floor.","Eagerly I wished the morrow;—vainly I had sought to borrow","From my books surcease of sorrow—sorrow for the lost Lenore—","For the rare and radiant maiden whom the angels name Lenore—","Nameless here for evermore."],
+ ru:["Ах, отчётливо помню — это было в унылом декабре,","и каждый угасающий уголёк рисовал свой призрак на полу.","Страстно я ждал утра; тщетно пытался я почерпнуть","в книгах конец печали — печали по утраченной Ленор,","по редкой и лучезарной деве, которую ангелы зовут Ленор, —","здесь безымянной навеки."],
+ vocab:[["distinctly","отчётливо"],["bleak","унылый, холодный"],["ember","тлеющий уголёк"],["wrought","создал, сотворил"],["morrow","утро, завтра"],["surcease","прекращение"],["radiant","сияющая"],["maiden","дева"]],
+ bridge:"Тоска → даже шорох штор пугает: «And the silken, sad, uncertain…»"},
+{scene:"Шорох штор. Страх", key:"curtain · uncertain", hl:["uncertain","curtain","beating","repeating","entreating"], hint:"вот что это — гость",
+ en:["And the silken, sad, uncertain rustling of each purple curtain","Thrilled me—filled me with fantastic terrors never felt before;","So that now, to still the beating of my heart, I stood repeating","“’Tis some visitor entreating entrance at my chamber door—","Some late visitor entreating entrance at my chamber door;—","This it is and nothing more.”"],
+ ru:["И шёлковый, печальный, неясный шорох каждой пурпурной шторы","пронизывал меня — наполнял фантастическими страхами, каких я прежде не знал;","так что теперь, чтобы унять стук сердца, я стоял и повторял:","«Это какой-то гость просит впустить его в дверь моей комнаты —","какой-то поздний гость просит впустить его в дверь моей комнаты; —","вот что это, и ничего больше»."],
+ vocab:[["silken","шёлковый"],["rustling","шорох"],["thrill","пронизывать дрожью"],["still (v.)","унять, успокоить"],["entreat","упрашивать"],["entrance","вход"]],
+ bridge:"Уговорил себя «это гость» → набрался смелости заговорить: «Presently my soul grew stronger…»"},
+{scene:"Открываю дверь — тьма", key:"stronger · longer", hl:["stronger","longer","napping","rapping","tapping"], hint:"тьма",
+ en:["Presently my soul grew stronger; hesitating then no longer,","“Sir,” said I, “or Madam, truly your forgiveness I implore;","But the fact is I was napping, and so gently you came rapping,","And so faintly you came tapping, tapping at my chamber door,","That I scarce was sure I heard you”—here I opened wide the door;—","Darkness there and nothing more."],
+ ru:["Вскоре душа моя окрепла; больше не колеблясь,","«Сэр, — сказал я, — или мадам, искренне молю вас о прощении;","дело в том, что я задремал, а вы так тихо постучали,","и так слабо вы стучали, стучали в дверь моей комнаты,","что я едва был уверен, что слышал вас», — тут я широко распахнул дверь; —","там тьма, и ничего больше."],
+ vocab:[["presently","вскоре"],["hesitate","колебаться"],["implore","умолять"],["faintly","еле слышно"],["scarce","едва"]],
+ bridge:"За дверью тьма → он вглядывается в неё: «Deep into that darkness peering…»"},
+{scene:"Шёпот в темноту: Ленор?", key:"peering · fearing", hl:["peering","fearing","unbroken","token","spoken"], hint:"лишь эхо",
+ en:["Deep into that darkness peering, long I stood there wondering, fearing,","Doubting, dreaming dreams no mortal ever dared to dream before;","But the silence was unbroken, and the stillness gave no token,","And the only word there spoken was the whispered word, “Lenore?”","This I whispered, and an echo murmured back the word, “Lenore!”—","Merely this and nothing more."],
+ ru:["Глубоко вглядываясь в эту тьму, долго стоял я там, удивляясь, страшась,","сомневаясь, видя сны, какие ни один смертный не смел видеть прежде;","но тишина не нарушилась, и безмолвие не подало знака,","и единственным сказанным словом было шёпотом слово «Ленор?»","Это шепнул я, и эхо прошептало в ответ: «Ленор!» —","лишь это, и ничего больше."],
+ vocab:[["peer","вглядываться"],["mortal","смертный"],["dare","осмеливаться"],["token","знак"],["murmur","шептать"],["merely","всего лишь"]],
+ bridge:"Только эхо → он возвращается в комнату и снова слышит стук: «Back into the chamber turning…»"},
+{scene:"Стук в окно. Ветер?", key:"turning · burning", hl:["turning","burning","lattice","thereat is"], hint:"ветер",
+ en:["Back into the chamber turning, all my soul within me burning,","Soon again I heard a tapping somewhat louder than before.","“Surely,” said I, “surely that is something at my window lattice;","Let me see, then, what thereat is, and this mystery explore—","Let my heart be still a moment and this mystery explore;—","’Tis the wind and nothing more!”"],
+ ru:["Возвращаясь в комнату, с душой, пылающей внутри,","вскоре я снова услышал стук, чуть громче прежнего.","«Наверняка, — сказал я, — наверняка это что-то у оконной решётки;","дай-ка посмотрю, что там, и разгадаю эту тайну —","пусть сердце замрёт на миг, и я разгадаю эту тайну; —","это ветер, и ничего больше!»"],
+ vocab:[["somewhat","несколько, чуть"],["lattice","оконная решётка"],["thereat","там, при этом"],["explore","исследовать, разгадать"]],
+ bridge:"«Это ветер» → он распахивает ставень, влетает Ворон: «Open here I flung the shutter…»"},
+{scene:"Влетает Ворон, садится на бюст Паллады", key:"shutter · flutter", hl:["shutter","flutter","made he","stayed he","lady"], hint:"Ворон сел",
+ en:["Open here I flung the shutter, when, with many a flirt and flutter,","In there stepped a stately Raven of the saintly days of yore;","Not the least obeisance made he; not a minute stopped or stayed he;","But, with mien of lord or lady, perched above my chamber door—","Perched upon a bust of Pallas just above my chamber door—","Perched, and sat, and nothing more."],
+ ru:["Тут я распахнул ставень, и, порхая и трепеща крыльями,","вошёл величавый Ворон из святых давних дней;","ни малейшего поклона не сделал он, ни на миг не задержался,","но с видом лорда или леди уселся над дверью моей комнаты —","уселся на бюст Паллады прямо над дверью моей комнаты —","взлетел, и сел, и ничего больше."],
+ vocab:[["flung (fling)","распахнул рывком"],["shutter","ставень"],["flirt and flutter","взмахи и трепет"],["stately","величавый"],["of yore","былых времён"],["obeisance","поклон"],["mien","вид, осанка"],["perch","усесться (как на насест)"],["bust of Pallas","бюст Афины Паллады"]],
+ bridge:"Ворон сел → его важный вид смешит героя, он спрашивает имя: «Then this ebony bird beguiling…»"},
+{scene:"Как твоё имя? Первое Nevermore", key:"beguiling · smiling", hl:["beguiling","smiling","shaven","craven","Raven"], hint:"имя",
+ en:["Then this ebony bird beguiling my sad fancy into smiling,","By the grave and stern decorum of the countenance it wore,","“Though thy crest be shorn and shaven, thou,” I said, “art sure no craven,","Ghastly grim and ancient Raven wandering from the Nightly shore—","Tell me what thy lordly name is on the Night’s Plutonian shore!”","Quoth the Raven “Nevermore.”"],
+ ru:["Тогда эта чёрная птица, склонив мою печальную фантазию к улыбке","важным и строгим достоинством своего облика, —","«Хоть хохол твой острижен и обрит, — сказал я, — ты уж точно не трус,","жуткий, мрачный, древний Ворон, странник с берегов Ночи, —","скажи, каково твоё величественное имя на Плутоновом берегу Ночи!»","Каркнул Ворон: «Nevermore» («Больше никогда»)."],
+ vocab:[["ebony","чёрный (как эбеновое дерево)"],["beguile","обольщать, увлекать"],["decorum","достоинство, чинность"],["countenance","лицо, облик"],["crest","хохолок"],["shorn","острижен"],["craven","трус"],["ghastly","жуткий"],["Plutonian","Плутонов, подземный"],["quoth","молвил"]],
+ bridge:"Птица ответила словом → герой изумлён: «Much I marvelled this ungainly fowl…»"},
+{scene:"Изумлён: птица говорит", key:"ungainly · plainly", hl:["ungainly","plainly","agreeing","being","seeing"], hint:"такое имя",
+ en:["Much I marvelled this ungainly fowl to hear discourse so plainly,","Though its answer little meaning—little relevancy bore;","For we cannot help agreeing that no living human being","Ever yet was blessed with seeing bird above his chamber door—","Bird or beast upon the sculptured bust above his chamber door,","With such name as “Nevermore.”"],
+ ru:["Я очень дивился, что эта неуклюжая птица так внятно говорит,","хотя в её ответе мало смысла — мало отношения к делу;","ведь нельзя не согласиться, что ни одному живому человеку","ещё не выпадало счастья видеть птицу над дверью своей комнаты —","птицу или зверя на изваянном бюсте над дверью своей комнаты","с таким именем, как «Nevermore»."],
+ vocab:[["marvel","дивиться"],["ungainly","неуклюжий"],["fowl","птица"],["discourse","говорить, рассуждать"],["relevancy","отношение к делу"],["sculptured","изваянный"]],
+ bridge:"Такое имя → но Ворон сидит одиноко и молчит: «But the Raven, sitting lonely…»"},
+{scene:"Друзья улетали… Nevermore", key:"lonely · only", hl:["lonely","only","uttered","fluttered","muttered"], hint:"птица сказала",
+ en:["But the Raven, sitting lonely on the placid bust, spoke only","That one word, as if his soul in that one word he did outpour.","Nothing farther then he uttered—not a feather then he fluttered—","Till I scarcely more than muttered “Other friends have flown before—","On the morrow he will leave me, as my Hopes have flown before.”","Then the bird said “Nevermore.”"],
+ ru:["Но Ворон, одиноко сидя на спокойном бюсте, произнёс лишь","одно это слово, будто излил в нём всю свою душу.","Больше он ничего не сказал — ни пёрышком не шевельнул, —","пока я едва слышно не пробормотал: «Другие друзья улетали прежде —","наутро и он покинет меня, как прежде улетели мои Надежды».","Тогда птица сказала: «Nevermore»."],
+ vocab:[["placid","спокойный"],["outpour","изливать"],["utter","произносить"],["flutter","трепетать, шевелить"],["scarcely","едва"]],
+ bridge:"Меткий ответ пугает → герой решает: заучил у хозяина: «Startled at the stillness broken…»"},
+{scene:"Заучил у несчастного хозяина", key:"broken · spoken", hl:["broken","spoken","master","Disaster","faster"], hint:"припев хозяина",
+ en:["Startled at the stillness broken by reply so aptly spoken,","“Doubtless,” said I, “what it utters is its only stock and store","Caught from some unhappy master whom unmerciful Disaster","Followed fast and followed faster till his songs one burden bore—","Till the dirges of his Hope that melancholy burden bore","Of ‘Never—nevermore’.”"],
+ ru:["Вздрогнув от тишины, нарушенной таким метким ответом,","«Несомненно, — сказал я, — то, что она произносит, — весь её запас,","перенятый у какого-то несчастного хозяина, которого безжалостная Беда","преследовала всё быстрей и быстрей, пока все его песни не свелись к одному припеву —","пока погребальные песни его Надежды не свелись к печальному припеву","„Никогда — больше никогда“»."],
+ vocab:[["startled","вздрогнув"],["aptly","метко"],["stock and store","весь запас"],["unmerciful","безжалостный"],["burden","припев (и бремя)"],["dirge","погребальная песнь"]],
+ bridge:"Объяснил себе → но Ворон всё ещё забавляет, герой садится напротив: «But the Raven still beguiling…»"},
+{scene:"Кресло напротив птицы. Думаю", key:"beguiling · smiling", hl:["beguiling","smiling","sinking","linking","thinking"], hint:"что значит карканье",
+ en:["But the Raven still beguiling all my fancy into smiling,","Straight I wheeled a cushioned seat in front of bird, and bust and door;","Then, upon the velvet sinking, I betook myself to linking","Fancy unto fancy, thinking what this ominous bird of yore—","What this grim, ungainly, ghastly, gaunt, and ominous bird of yore","Meant in croaking “Nevermore.”"],
+ ru:["Но Ворон всё ещё склонял мою фантазию к улыбке,","и я тотчас подкатил мягкое кресло напротив птицы, бюста и двери;","затем, утонув в бархате, я принялся связывать","фантазию с фантазией, думая, что эта зловещая птица былых времён —","что эта мрачная, нескладная, жуткая, тощая и зловещая птица былых времён","хотела сказать, каркая «Nevermore»."],
+ vocab:[["wheel (v.)","подкатить"],["cushioned","мягкий"],["betake oneself","приняться"],["ominous","зловещий"],["gaunt","тощий"],["croak","каркать"]],
+ bridge:"Думаю → сижу молча, гадаю, птица жжёт взглядом: «This I sat engaged in guessing…»"},
+{scene:"Бархат, к которому она не прильнёт", key:"guessing · expressing", hl:["guessing","expressing","divining","reclining","lining"], hint:"она не прильнёт",
+ en:["This I sat engaged in guessing, but no syllable expressing","To the fowl whose fiery eyes now burned into my bosom’s core;","This and more I sat divining, with my head at ease reclining","On the cushion’s velvet lining that the lamp-light gloated o’er,","But whose velvet-violet lining with the lamp-light gloating o’er,","She shall press, ah, nevermore!"],
+ ru:["Так я сидел, погружённый в догадки, но не произнося ни слога","птице, чьи огненные глаза теперь жгли меня до глубины груди;","об этом и о большем я гадал, удобно откинув голову","на бархатную обивку подушки, над которой сиял, любуясь, свет лампы, —","но к этой бархатно-фиолетовой обивке, залитой светом лампы,","она не прильнёт, ах, больше никогда!"],
+ vocab:[["syllable","слог"],["bosom’s core","глубина груди"],["divine (v.)","угадывать"],["recline","откидываться"],["lining","обивка"],["gloat","любоваться (злорадно)"],["press","прижаться"]],
+ bridge:"Мысль о Ленор → воздух густеет, будто ангелы с кадилом: «Then, methought, the air grew denser…»"},
+{scene:"Ангелы и непенф: забыть Ленор?", key:"denser · censer", hl:["denser","censer","lent thee","sent thee"], hint:"Ворон: нет",
+ en:["Then, methought, the air grew denser, perfumed from an unseen censer","Swung by Seraphim whose foot-falls tinkled on the tufted floor.","“Wretch,” I cried, “thy God hath lent thee—by these angels he hath sent thee","Respite—respite and nepenthe from thy memories of Lenore;","Quaff, oh quaff this kind nepenthe and forget this lost Lenore!”","Quoth the Raven “Nevermore.”"],
+ ru:["Тогда, почудилось мне, воздух сгустился, напоённый незримым кадилом,","которым качали Серафимы, чьи шаги звенели по ворсистому полу.","«Несчастный, — вскричал я, — твой Бог дал тебе — через этих ангелов послал тебе","передышку — передышку и непенф от воспоминаний о Ленор;","пей, о пей этот добрый непенф и забудь утраченную Ленор!»","Каркнул Ворон: «Nevermore»."],
+ vocab:[["methought","мне почудилось"],["censer","кадило"],["Seraphim","серафимы"],["tufted","ворсистый"],["wretch","несчастный"],["respite","передышка"],["nepenthe","непенф, зелье забвения"],["quaff","пить залпом"]],
+ bridge:"Забыть нельзя → он кричит Ворону «Пророк!» и спрашивает об исцелении: «“Prophet!” said I…»"},
+{scene:"Пророк! Есть ли бальзам в Галааде?", key:"undaunted · enchanted · haunted", hl:["evil","devil","undaunted","enchanted","haunted"], hint:"Ворон: нет",
+ en:["“Prophet!” said I, “thing of evil!—prophet still, if bird or devil!—","Whether Tempter sent, or whether tempest tossed thee here ashore,","Desolate yet all undaunted, on this desert land enchanted—","On this home by Horror haunted—tell me truly, I implore—","Is there—is there balm in Gilead?—tell me—tell me, I implore!”","Quoth the Raven “Nevermore.”"],
+ ru:["«Пророк! — сказал я, — исчадие зла! — но всё же пророк, птица ты или дьявол! —","послал ли тебя Искуситель, или буря выбросила тебя сюда на берег,","одинокого, но неустрашимого, на эту заколдованную пустынную землю —","в этот дом, где обитает Ужас, — скажи мне правду, умоляю —","есть ли — есть ли бальзам в Галааде? — скажи — скажи мне, умоляю!»","Каркнул Ворон: «Nevermore»."],
+ vocab:[["Tempter","Искуситель (дьявол)"],["tempest","буря"],["ashore","на берег"],["desolate","одинокий, заброшенный"],["undaunted","неустрашимый"],["haunted","населённый призраками"],["balm in Gilead","бальзам в Галааде — исцеление (Библия)"]],
+ bridge:"Исцеления нет → снова «Пророк!», но теперь вопрос о встрече в раю: «By that Heaven that bends above us…»"},
+{scene:"Пророк! Встречу ли Ленор в раю?", key:"laden · Aidenn · maiden", hl:["evil","devil","laden","Aidenn","maiden"], hint:"Ворон: нет",
+ en:["“Prophet!” said I, “thing of evil!—prophet still, if bird or devil!","By that Heaven that bends above us—by that God we both adore—","Tell this soul with sorrow laden if, within the distant Aidenn,","It shall clasp a sainted maiden whom the angels name Lenore—","Clasp a rare and radiant maiden whom the angels name Lenore.”","Quoth the Raven “Nevermore.”"],
+ ru:["«Пророк! — сказал я, — исчадие зла! — но всё же пророк, птица ты или дьявол!","Небом, что склоняется над нами, — Богом, которого мы оба чтим, —","скажи этой отягчённой скорбью душе, обнимет ли она в далёком Эдеме","святую деву, которую ангелы зовут Ленор, —","обнимет ли редкую и лучезарную деву, которую ангелы зовут Ленор».","Каркнул Ворон: «Nevermore»."],
+ vocab:[["adore","чтить, поклоняться"],["laden","отягчённый"],["Aidenn","Эдем, рай"],["clasp","обнять, прижать"],["sainted","святой, покойный"]],
+ bridge:"И в раю не встретит → взрыв: «Прочь!»: «“Be that word our sign of parting…”»"},
+{scene:"Прочь из моего дома!", key:"parting · upstarting", hl:["parting","upstarting","token","spoken","unbroken"], hint:"Ворон: нет",
+ en:["“Be that word our sign of parting, bird or fiend!” I shrieked, upstarting—","“Get thee back into the tempest and the Night’s Plutonian shore!","Leave no black plume as a token of that lie thy soul hath spoken!","Leave my loneliness unbroken!—quit the bust above my door!","Take thy beak from out my heart, and take thy form from off my door!”","Quoth the Raven “Nevermore.”"],
+ ru:["«Пусть это слово будет знаком нашего расставания, птица или демон! — вскричал я, вскочив. —","Убирайся обратно в бурю, на Плутонов берег Ночи!","Не оставляй ни чёрного пера в память о лжи, что изрекла твоя душа!","Оставь моё одиночество нетронутым! — покинь бюст над моей дверью!","Вынь клюв из моего сердца и убери свой облик с моей двери!»","Каркнул Ворон: «Nevermore»."],
+ vocab:[["fiend","демон, злой дух"],["shriek","вскрикнуть"],["upstart (v.)","вскочить"],["plume","перо"],["quit","покинуть"],["beak","клюв"]],
+ bridge:"«Прочь!» → а он всё сидит: «And the Raven, never flitting…»"},
+{scene:"Он всё сидит. Душа не поднимется", key:"flitting · sitting", hl:["flitting","sitting","seeming","dreaming","streaming"], hint:"душа не поднимется",
+ en:["And the Raven, never flitting, still is sitting, still is sitting","On the pallid bust of Pallas just above my chamber door;","And his eyes have all the seeming of a demon’s that is dreaming,","And the lamp-light o’er him streaming throws his shadow on the floor;","And my soul from out that shadow that lies floating on the floor","Shall be lifted—nevermore!"],
+ ru:["И Ворон, не улетая, всё сидит, всё сидит","на бледном бюсте Паллады прямо над дверью моей комнаты;","и глаза его точь-в-точь как у демона, которому снится сон,","и свет лампы, струясь над ним, бросает его тень на пол;","и душа моя из этой тени, что колышется на полу,","не поднимется — больше никогда!"],
+ vocab:[["flit","упорхнуть"],["pallid","бледный"],["seeming","вид, подобие"],["stream (v.)","струиться"],["float","колыхаться, плыть"]],
+ bridge:"Конец поэмы."}
+];
+const N = S.length;
+
+/* ---------- Состояние (хранится только в этом браузере) ---------- */
+const KEY = "raven-trainer-v1";
+let st = {known:6, learnNew:true, s:{}, stats:{}, conf:{}, yt:{}, voice:null, rate:0.82};
+try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
+const day = () => Math.floor(Date.now()/864e5);
+function sched(n){ return st.s[n] || (st.s[n] = {iv:0, due:0, reps:0, lapses:0}); }
+function stat(n){ return st.stats[n] || (st.stats[n] = {ok:0, bad:0}); }
+function learning(){ return st.learnNew && st.known < N ? st.known + 1 : null; }
+function pool(){ const k = learning() || st.known; return range(1, Math.max(1, k)); }
+function dueList(){ return range(1, st.known).filter(n => sched(n).due <= day()); }
+function addConf(a,b){ if(a===b) return; const k = Math.min(a,b)+"-"+Math.max(a,b); st.conf[k] = (st.conf[k]||0)+1; }
+
+/* ---------- Утилиты ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
+function rnd(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
+const GLOSS = {
+  dreary:"тоскливый", weary:"усталый", napping:"задремавший", tapping:"постукивание", rapping:"стук",
+  remember:"помню", december:"декабрь", morrow:"утро, завтрашний день", borrow:"позаимствовать, почерпнуть", sorrow:"скорбь, печаль",
+  uncertain:"неясный, зыбкий", curtain:"штора", beating:"биение", repeating:"повторяя", entreating:"упрашивая",
+  stronger:"сильнее", longer:"дольше (no longer — больше не)",
+  peering:"вглядываясь", fearing:"страшась", unbroken:"ненарушенный", token:"знак", spoken:"сказанный",
+  turning:"возвращаясь, поворачиваясь", burning:"пылая", lattice:"оконная решётка", "thereat is":"что там такое",
+  shutter:"ставень", flutter:"трепет крыльев", "made he":"сделал он", "stayed he":"задержался он", lady:"леди",
+  beguiling:"увлекая, обольщая", smiling:"улыбка", shaven:"обритый", craven:"трус", raven:"ворон",
+  ungainly:"неуклюжий", plainly:"внятно, ясно", agreeing:"соглашаясь", being:"существо", seeing:"видеть",
+  lonely:"одиноко", only:"лишь, только", uttered:"произнёс", fluttered:"шевельнул (пером)", muttered:"пробормотал",
+  broken:"нарушенный", master:"хозяин", disaster:"беда, несчастье", faster:"быстрее",
+  sinking:"утопая, погружаясь", linking:"связывая", thinking:"думая",
+  guessing:"гадая", expressing:"произнося", divining:"угадывая", reclining:"откинувшись", lining:"обивка",
+  denser:"гуще", censer:"кадило", "lent thee":"дал тебе", "sent thee":"послал тебе",
+  evil:"зло", devil:"дьявол", undaunted:"неустрашимый", enchanted:"заколдованный", haunted:"где обитают призраки",
+  laden:"отягчённый", aidenn:"Эдем, рай", maiden:"дева",
+  parting:"расставание", upstarting:"вскочив",
+  flitting:"улетая, упархивая", sitting:"сидит", seeming:"вид, подобие", dreaming:"видящий сны", streaming:"струясь"
+};
+const termCache = {};
+function termsFor(n){
+  if (termCache[n]) return termCache[n];
+  const out = [];
+  S[n-1].hl.forEach(w => out.push({t:w, ru:GLOSS[w.toLowerCase()] || "", cls:"rh"}));
+  S[n-1].vocab.forEach(([en,ru]) => en.replace(/\(.*?\)/g,"").split("/").map(x=>x.trim()).filter(Boolean).forEach(k=>{
+    const same = out.find(o => o.t.toLowerCase()===k.toLowerCase());
+    if (same){ if (!same.ru) same.ru = ru; } else out.push({t:k, ru, cls:"vw"});
+  }));
+  return termCache[n] = out;
+}
+function hl(n, line){
+  const found = [];
+  termsFor(n).forEach((e, pri) => {
+    const body = e.t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+");
+    const re = new RegExp("\\b" + body + (e.cls==="vw" ? "(?:s|es|ed|d|ing)?" : "") + "\\b", "gi");
+    let m; while ((m = re.exec(line))) found.push({a:m.index, b:m.index+m[0].length, e, pri});
+  });
+  found.sort((x,y) => x.a-y.a || x.pri-y.pri);
+  let out = "", pos = 0;
+  for (const f of found){
+    if (f.a < pos) continue;
+    out += esc(line.slice(pos, f.a));
+    const w = esc(line.slice(f.a, f.b));
+    out += f.e.ru ? `<span class="tip ${f.e.cls}" tabindex="0" data-tip="${esc(f.e.ru)}">${w}</span>` : (f.e.cls==="rh" ? `<mark class="rh">${w}</mark>` : w);
+    pos = f.b;
+  }
+  return out + esc(line.slice(pos));
+}
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, 2600); }
+function plural(n, one, few, many){ const m10=n%10, m100=n%100; return m10===1&&m100!==11?one: (m10>=2&&m10<=4&&(m100<10||m100>=20))?few:many; }
+function inDays(iv){ return iv<=0 ? "сегодня ещё раз" : iv===1 ? "завтра" : `через ${iv} ${plural(iv,"день","дня","дней")}`; }
+
+/* ---------- Чтец на YouTube ---------- */
+const YT_ID = "wAdQ3CcPHQU";               // «THE RAVEN by Edgar Allan Poe (Best Reading)», канал RedFrost Motivation
+const YT_TIMES = Array(18).fill(null);     // секунда начала каждой строфы; null — пока не размечено
+function ytSec(n){ const v = st.yt && st.yt[n]; return v!=null ? v : YT_TIMES[n-1]; }
+function ytUrl(n){ const s = ytSec(n); return `https://www.youtube.com/watch?v=${YT_ID}` + (s!=null ? `&t=${s}s` : ""); }
+function fmtT(s){ return s==null ? "" : Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function parseT(str){ str = String(str).trim(); if(!str) return null; const m = str.match(/^(\d+)(?:[:.,](\d{1,2}))?$/); if(!m) return undefined; return m[2]!=null ? (+m[1])*60 + (+m[2]) : +m[1]; }
+
+/* ---------- Озвучка голосом устройства ---------- */
+const HAS_TTS = "speechSynthesis" in window;
+let voice = null, voices = [];
+function voiceScore(v){
+  const n = v.name; let s = 0;
+  if (/premium|enhanced|natural|neural|online/i.test(n)) s += 6;
+  if (/Daniel|Arthur|Oliver|Serena|Kate|Moira|Google UK English|Libby|Ryan|Sonia|Thomas/i.test(n)) s += 3;
+  if (/en-GB/i.test(v.lang)) s += 2;
+  if (/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Zarvox|Trinoids|Whisper|Jester|Organ|Superstar|Good News|Junior|Ralph|Fred|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i.test(n)) s -= 20;
+  return s;
+}
+function pickVoice(){
+  if (!HAS_TTS) return;
+  voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).sort((a,b) => voiceScore(b) - voiceScore(a));
+  voice = voices.find(v => v.name === st.voice) || voices[0] || null;
+  if (view === "read" && $("#voiceSel") && !$("#voiceSel").options.length) render();
+}
+if (HAS_TTS){ setTimeout(pickVoice, 0); speechSynthesis.onvoiceschanged = pickVoice; }
+const PL = {state:"idle", token:0, n:null, line:-1, loop:false};
+function utter(text){
+  const u = new SpeechSynthesisUtterance(text.replace(/[“”‘’]/g, m => m==="’" ? "'" : ""));
+  u.lang = voice ? voice.lang : "en-GB"; u.rate = st.rate || 0.82; if (voice) u.voice = voice;
+  return u;
+}
+function speak(text){ // короткая фраза: слово, проба голоса
+  if (!HAS_TTS){ toast("Озвучка недоступна в этом браузере"); return; }
+  PL.token++; speechSynthesis.cancel(); PL.state="idle"; PL.line=-1; updPlayer();
+  speechSynthesis.speak(utter(text));
+}
+function playFrom(n, i){
+  if (!HAS_TTS){ toast("Озвучка недоступна в этом браузере"); return; }
+  const tok = ++PL.token; speechSynthesis.cancel();
+  if (speechSynthesis.paused) speechSynthesis.resume();
+  PL.n = n; PL.line = i; PL.state = "playing";
+  const lines = S[n-1].en;
+  for (let k=i; k<lines.length; k++){
+    const u = utter(lines[k]);
+    u.onstart = () => { if (PL.token===tok){ PL.line = k; updPlayer(); } };
+    if (k===lines.length-1) u.onend = () => {
+      if (PL.token!==tok) return;
+      if (PL.loop) playFrom(n, 0); else { PL.state="idle"; PL.line=-1; updPlayer(); }
+    };
+    speechSynthesis.speak(u);
+  }
+  updPlayer();
+}
+function togglePlay(n){
+  if (PL.n===n && PL.state==="playing"){ speechSynthesis.pause(); PL.state="paused"; updPlayer(); }
+  else if (PL.n===n && PL.state==="paused"){ speechSynthesis.resume(); PL.state="playing"; updPlayer(); }
+  else playFrom(n, 0);
+}
+function stopSpeak(){ PL.token++; if (HAS_TTS){ speechSynthesis.cancel(); } PL.state="idle"; PL.line=-1; updPlayer(); }
+function stepLine(n, d){ const cur = PL.n===n && PL.line>=0 ? PL.line : 0; playFrom(n, Math.max(0, Math.min(5, cur+d))); }
+const IC = {
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15l12-7.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg>',
+  next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5H19v14h-2.5zM5 5v14l10.5-7z"/></svg>',
+  loop:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l-2.5-2.5 1.4-1.4L20.8 8l-4.9 4.9-1.4-1.4L17 9H7a3 3 0 0 0-3 3H2a5 5 0 0 1 5-5zm10 10H7l2.5 2.5-1.4 1.4L3.2 16l4.9-4.9 1.4 1.4L7 15h10a3 3 0 0 0 3-3h2a5 5 0 0 1-5 5z"/></svg>'
+};
+const RATES = [[0.7,"медленно"],[0.82,"обычно"],[0.95,"быстрее"],[1.05,"быстро"]];
+function playerHTML(n){
+  return `<div class="player" id="player" role="group" aria-label="Плеер строфы ${n}">
+    <div class="pl-controls">
+      <button class="pl-btn" id="plPrev" aria-label="Предыдущая строка" title="Предыдущая строка">${IC.prev}</button>
+      <button class="pl-btn pl-main" id="plPlay" aria-label="Воспроизвести">${IC.play}</button>
+      <button class="pl-btn" id="plNext" aria-label="Следующая строка" title="Следующая строка">${IC.next}</button>
+      <button class="pl-btn" id="plStop" aria-label="Стоп" title="Стоп">${IC.stop}</button>
+      <div class="pl-info"><span class="pl-title">Строфа ${n}</span><span class="pl-status" id="plStatus">нажми ▶&#xFE0E; или выбери строку на шкале</span></div>
+      <button class="pl-btn pl-loop" id="plLoop" aria-label="Повторять строфу по кругу" title="Повторять по кругу" aria-pressed="${PL.loop}">${IC.loop}</button>
+    </div>
+    <div class="pl-track">${range(0,5).map(i=>`<button class="pl-seg" data-seek="${i}" aria-label="Играть со строки ${i+1}" title="${esc(S[n-1].en[i])}"><i></i><span>${i+1}</span></button>`).join("")}</div>
+    <div class="pl-speed" role="group" aria-label="Скорость">${RATES.map(([r,l])=>`<button data-rate="${r}" aria-pressed="${Math.abs((st.rate||0.82)-r)<0.011}">${l}</button>`).join("")}</div>
+  </div>`;
+}
+function updPlayer(){
+  const here = PL.n===readN && view==="read";
+  const ps = here ? PL.state : "idle";
+  document.querySelectorAll(".poem .ln").forEach((el,i)=>el.classList.toggle("playing", ps!=="idle" && PL.line===i));
+  if (!$("#player")) return;
+  $("#plPlay").innerHTML = ps==="playing" ? IC.pause : IC.play;
+  $("#plPlay").setAttribute("aria-label", ps==="playing" ? "Пауза" : ps==="paused" ? "Продолжить" : "Воспроизвести");
+  $("#plStatus").textContent = ps==="idle" ? "нажми ▶︎ или выбери строку на шкале" : `строка ${PL.line+1} из 6` + (ps==="paused" ? " · пауза" : "") + (PL.loop ? " · по кругу" : "");
+  document.querySelectorAll(".pl-seg").forEach((b,i)=>{
+    b.classList.toggle("done", ps!=="idle" && i<PL.line);
+    b.classList.toggle("cur", ps!=="idle" && i===PL.line);
+    b.classList.toggle("paused", ps==="paused");
+  });
+  $("#plLoop").setAttribute("aria-pressed", PL.loop);
+}
+function bindPlayer(n){
+  $("#plPlay").onclick = ()=>togglePlay(n);
+  $("#plStop").onclick = stopSpeak;
+  $("#plPrev").onclick = ()=>stepLine(n,-1);
+  $("#plNext").onclick = ()=>stepLine(n,1);
+  $("#plLoop").onclick = ()=>{ PL.loop = !PL.loop; updPlayer(); };
+  document.querySelectorAll("[data-seek]").forEach(b=>b.onclick=()=>playFrom(n, +b.dataset.seek));
+  document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{
+    st.rate = +b.dataset.rate; save();
+    document.querySelectorAll("[data-rate]").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    if ($("#rateRng")){ $("#rateRng").value = st.rate; $("#rateOut").textContent = st.rate.toFixed(2); }
+    if (PL.n===n && PL.state!=="idle") playFrom(n, PL.line);
+  });
+  updPlayer();
+}
+function stanzaChips(selected, onAttr){
+  const L = learning();
+  return `<div class="chips">${range(1,N).map(n=>{
+    const cls = n<=st.known ? "known" : n===L ? "new" : "ahead";
+    return `<button class="chip ${cls}" data-${onAttr}="${n}" aria-pressed="${n===selected}" title="${esc(S[n-1].scene)}">${n}</button>`;
+  }).join("")}</div>`;
+}
+function statusPill(n){
+  if (n<=st.known){ const d = sched(n).due - day(); return d<=0 ? `<span class="pill due">повторить</span>` : `<span class="pill known">знаю · ${inDays(d)}</span>`; }
+  if (n===learning()) return `<span class="pill new">учу</span>`;
+  return `<span class="pill ahead">впереди</span>`;
+}
+
+/* ---------- Роутинг ---------- */
+const VIEWS = ["map","read","drill","recall","build","words"];
+let view = "map";
+let readN = learning() || st.known;
+function route(){
+  if (typeof PL!=="undefined" && PL.state!=="idle") stopSpeak();
+  const h = location.hash.slice(1);
+  view = VIEWS.includes(h) ? h : "map";
+  document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href")==="#"+view ? "page" : "false"));
+  render(); window.scrollTo(0,0);
+}
+function render(){
+  const due = dueList().length;
+  $("#hdrStat").textContent = `знаю ${st.known} из ${N}` + (due ? ` · на повтор: ${due}` : "");
+  ({map:renderMap, read:renderRead, drill:renderDrill, recall:renderRecall, build:renderBuild, words:renderWords})[view]();
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- КАРКАС ---------- */
+function renderMap(){
+  const L = learning(), P = pool(), due = dueList();
+  const confs = Object.entries(st.conf).map(([k,v])=>({a:+k.split("-")[0], b:+k.split("-")[1], v}))
+    .filter(c => P.includes(c.a) && P.includes(c.b)).sort((x,y)=>y.v-x.v).slice(0,4);
+  app.innerHTML = `
+  <div class="stack">
+    <div class="section today">
+      <h2>Сегодня</h2>
+      <p class="lead">${due.length ? `На повтор: строфы <b>${due.join(", ")}</b>.` : "Все выученные строфы повторены, следующий повтор позже."} ${L ? `Новая строфа: <b>${L}</b> — «${esc(S[L-1].scene)}».` : ""}</p>
+      <div class="routine">
+        <a href="#map" data-scroll="frame"><i>1 · минута</i><b>Каркас</b><span>Проговорить сцены 1–${st.known} по порядку, не глядя</span></a>
+        <a href="#drill"><i>2 · 5 минут</i><b>Различение</b><span>12 вопросов вперемешку: концовки, стыки, «откуда строка»</span></a>
+        <a href="#recall"><i>3 · 5 минут</i><b>Вспомнить</b><span>Строфы на повтор, подсказки постепенно исчезают</span></a>
+        <a href="#words"><i>+ 3 минуты</i><b>Слова</b><span>Карточки: выбрать перевод слова из строф</span></a>
+        ${L ? `<a href="#read" data-read="${L}"><i>4 · новое</i><b>Строфа ${L}</b><span>Текст → Собрать → Вспомнить</span></a>` : ""}
+      </div>
+      <div class="settings">
+        <div class="stepper"><span class="muted">Я знаю строфы 1–</span>
+          <button class="chip" id="kMinus" aria-label="Меньше">−</button><output id="kOut">${st.known}</output><button class="chip" id="kPlus" aria-label="Больше">+</button></div>
+        <label class="check"><input type="checkbox" id="learnNew" ${st.learnNew?"checked":""}> включать в тренировки новую строфу</label>
+      </div>
+    </div>
+
+    <div class="section" id="frame">
+      <h2>Что за дверью: лестница концовок</h2>
+      <p class="lead">Почти все концовки первых семи строф звучат одинаково — «…and nothing more». Различает их одно: что герой находит за дверью. Каждая концовка — ответ на вопрос «кто там?», и ответы идут по сюжету.</p>
+      <div class="ladder">
+        ${P.map(n=>`<div class="step"><span class="num">${n}</span><span class="en">${esc(S[n-1].en[5])}</span><span class="hint">${esc(S[n-1].hint)}</span></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Первые слова строф</h2>
+      <p class="lead">Цепочка зачинов. Если начало строфы не вспоминается, в 9 случаях из 10 его даёт смысл предыдущей.</p>
+      <p class="chain">${P.map((n,i)=>`<span><em>${n}</em>${esc(S[n-1].en[0].split(/[ ,]/)[0].replace(/[“”]/g,""))}</span>`).join(" → ")}</p>
+    </div>
+
+    ${confs.length ? `<div class="section">
+      <h2>Что ты путаешь чаще всего</h2>
+      <p class="lead">Собрано из твоих ошибок в «Различении» и «Собрать». Сравни ключи пары вслух.</p>
+      ${confs.map(c=>`<div class="card stack" style="gap:8px">
+        <div class="row"><b>Строфы ${c.a} ↔ ${c.b}</b><span class="spacer"></span><span class="pill due">${c.v} ${plural(c.v,"раз","раза","раз")}</span></div>
+        ${[c.a,c.b].map(n=>`<div><span class="muted">${n}. ${esc(S[n-1].scene)}</span> · <span style="color:var(--lamp)">${esc(S[n-1].key)}</span><div class="ctx"><span class="q">${esc(S[n-1].en[5])}</span></div></div>`).join("")}
+        <div class="row"><button data-build="${c.a}">Собрать ${c.a}</button><button data-build="${c.b}">Собрать ${c.b}</button></div>
+      </div>`).join("")}
+    </div>` : ""}
+
+    <div class="section">
+      <h2>Отпечатки строф</h2>
+      <p class="lead">Конечная рифма у всех строф одна (-ore), поэтому на неё не опереться. Опора — <b style="color:var(--lamp)">внутренняя рифма первой строки</b>: она у каждой строфы своя.</p>
+      <div>${range(1,N).map(n=>`<button class="stz" data-read="${n}">
+        <span class="n">${n}</span>
+        <span style="min-width:0"><span class="sc">${esc(S[n-1].scene)}</span><br><span class="fl">${esc(S[n-1].en[0])}</span><br><span class="keys">${esc(S[n-1].key)}</span></span>
+        ${statusPill(n)}</button>`).join("")}</div>
+    </div>
+
+    <div class="section">
+      <h2>Почему путается и что с этим делать</h2>
+      <ol class="method">
+        <li><b>Интерференция.</b> Строфы похожи: один размер, одна рифма на -ore, повторы chamber door и nothing more. Мозг складывает похожее в одну «папку», и новое начинает затирать старое. Чем больше выучено, тем сильнее эффект — это нормально.</li>
+        <li><b>Тренируй различия, а не только текст.</b> У каждой строфы есть отпечаток: сцена, внутренняя рифма, концовка. Раздел «Различение» спрашивает именно про них, а варианты ответа нарочно взяты из похожих строф.</li>
+        <li><b>Вспоминай, а не перечитывай.</b> Попытка достать строку из памяти закрепляет её сильнее, чем ещё одно чтение. Поэтому в «Вспомнить» подсказки постепенно исчезают.</li>
+        <li><b>Перемешивай.</b> Вопросы по всем выученным строфам вперемешку учат мозг отвечать на вопрос «какая это строфа?», а этого и не хватает.</li>
+        <li><b>Тренируй стыки.</b> Перескок на чужую строфу случается на границе. Отдельный тип вопроса: «конец строфы → начало следующей».</li>
+        <li><b>Повторяй с интервалами.</b> После оценки строфа уходит на повтор через 1, 2, 5, 12… дней. Новую строфу лучше начинать, когда предыдущая собирается без ошибок и вспоминается на уровне «Пусто».</li>
+        <li><b>Смысл держит текст.</b> Читай подстрочник и словарик в «Тексте»: строка, которую понимаешь, путается гораздо реже.</li>
+      </ol>
+      <p class="muted" style="font-size:13px">Прогресс хранится в этом браузере на этом устройстве.</p>
+    </div>
+  </div>`;
+  $("#kMinus").onclick = ()=>{ st.known=Math.max(1,st.known-1); save(); render(); };
+  $("#kPlus").onclick = ()=>{ st.known=Math.min(N,st.known+1); save(); render(); };
+  $("#learnNew").onchange = e=>{ st.learnNew=e.target.checked; save(); render(); };
+  bindCommon();
+}
+function bindCommon(){
+  app.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click", e=>{ e.preventDefault(); readN=+b.dataset.read; location.hash="read"; if(view==="read") render(); }));
+  app.querySelectorAll("[data-build]").forEach(b=>b.addEventListener("click", ()=>{ startBuild(+b.dataset.build); location.hash="build"; if(view==="build") render(); }));
+  app.querySelectorAll("[data-recall]").forEach(b=>b.addEventListener("click", ()=>{ startRecall(+b.dataset.recall); location.hash="recall"; if(view==="recall") render(); }));
+  app.querySelectorAll("[data-scroll]").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({behavior:"smooth"}); }));
+}
+
+/* ---------- ТЕКСТ ---------- */
+let showRu = true;
+function renderRead(){
+  if (PL.state!=="idle" && PL.n!==readN) stopSpeak();
+  const n = readN, s = S[n-1];
+  const prev = n>1 ? S[n-2] : null;
+  app.innerHTML = `<div class="stack">
+    ${stanzaChips(n,"pick")}
+    <div class="row"><h2>${n}. ${esc(s.scene)}</h2><span class="spacer"></span>${statusPill(n)}</div>
+    <div class="row">
+      <div class="seg"><button id="ruOn" aria-pressed="${showRu}">С переводом</button><button id="ruOff" aria-pressed="${!showRu}">Только оригинал</button></div>
+    </div>
+    ${HAS_TTS ? playerHTML(n) : `<p class="muted">Озвучка голосом недоступна в этом браузере.</p>`}
+    <div class="row">
+      <a class="btn primary-link" href="${ytUrl(n)}" target="_blank" rel="noopener">▶&#xFE0E; Чтец на YouTube${ytSec(n)!=null ? " · с " + fmtT(ytSec(n)) : ""}</a>
+    </div>
+    <details class="voice" id="voiceBox">
+      <summary>Время строфы в видео, голос и скорость</summary>
+      <div class="stack" style="gap:12px;padding-top:12px">
+        <div class="row"><label for="ytTime">Строфа ${n} начинается в видео на</label>
+          <input id="ytTime" inputmode="decimal" placeholder="мин:сек" value="${fmtT(ytSec(n))}" size="6">
+          <button id="ytSave">Сохранить</button></div>
+        <p class="muted" style="font-size:14px">Найди начало строфы в видео и впиши время, например 2:43. Кнопка «Чтец на YouTube» будет открывать видео сразу с этого места.</p>
+        ${HAS_TTS ? `<div class="row"><label for="voiceSel">Голос</label>
+          <select id="voiceSel">${voices.map(v=>`<option value="${esc(v.name)}" ${voice&&v.name===voice.name?"selected":""}>${esc(v.name)} · ${esc(v.lang)}</option>`).join("")}</select></div>
+        <div class="row"><label for="rateRng">Скорость</label>
+          <input type="range" id="rateRng" min="0.6" max="1.1" step="0.02" value="${st.rate||0.82}"><span class="muted" id="rateOut">${(st.rate||0.82).toFixed(2)}</span>
+          <button class="ghost" id="tryVoice">Проба</button></div>
+        <p class="muted" style="font-size:14px">Голоса с пометкой Premium, Enhanced или Natural звучат заметно лучше. На iPhone их можно скачать: Настройки → Универсальный доступ → Устный контент → Голоса → English.</p>` : ""}
+      </div>
+    </details>
+    ${prev ? `<div class="ctx"><span>Перед этим (строфа ${n-1}) заканчивается:</span><span class="q">${esc(prev.en[5])}</span></div>` : ""}
+    <div class="card poem">
+      ${s.en.map((l,i)=>`<div class="ln ${i===5?"refrain":""} ${i===5?"indent":""}"><span class="no">${i+1}</span><div class="tx"><div class="en">${hl(n,l)}</div>${showRu?`<div class="ru">${esc(s.ru[i])}</div>`:""}</div><button class="say" data-say="${i}" aria-label="Прослушать строку ${i+1}">▶</button></div>`).join("")}
+    </div>
+    <div class="meta">
+      <div><div class="k">Ключ строфы</div><span style="color:var(--lamp);font-family:var(--f-poem);font-size:17px">${esc(s.key)}</span></div>
+      <div><div class="k">За дверью / смысл концовки</div>${esc(s.hint)}</div>
+      <div><div class="k">Дальше</div>${esc(s.bridge)}</div>
+    </div>
+    <div class="section">
+      <h3>Словарик</h3>
+      <div class="vocab">${s.vocab.map(([w,t])=>`<div><b>${esc(w)}</b> — ${esc(t)}</div>`).join("")}</div>
+    </div>
+    <div class="row"><button class="primary" data-build="${n}">Собрать эту строфу</button><button data-recall="${n}">Вспомнить её</button>
+      <span class="spacer"></span>${n>1?`<button class="ghost" id="prevS">← ${n-1}</button>`:""}${n<N?`<button class="ghost" id="nextS">${n+1} →</button>`:""}</div>
+  </div>`;
+  app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ readN=+b.dataset.pick; render(); });
+  $("#ruOn").onclick=()=>{showRu=true;render();}; $("#ruOff").onclick=()=>{showRu=false;render();};
+  if (HAS_TTS) bindPlayer(n);
+  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>playFrom(n, +b.dataset.say));
+  $("#ytSave").onclick=()=>{
+    const v = parseT($("#ytTime").value);
+    if (v===undefined){ toast("Впиши время в виде 2:43"); return; }
+    st.yt = st.yt || {}; if (v===null) delete st.yt[n]; else st.yt[n] = v;
+    save(); toast(v===null ? `Время строфы ${n} сброшено` : `Строфа ${n}: видео откроется с ${fmtT(v)}`);
+    const open = $("#voiceBox").open; render(); $("#voiceBox").open = open;
+  };
+  if ($("#voiceSel")){
+    $("#voiceSel").onchange=e=>{ st.voice=e.target.value; voice=voices.find(v=>v.name===st.voice)||voice; save(); speak("Once upon a midnight dreary"); };
+    $("#rateRng").oninput=e=>{ st.rate=+e.target.value; $("#rateOut").textContent=st.rate.toFixed(2); save(); };
+    $("#tryVoice").onclick=()=>speak("Quoth the Raven, Nevermore.");
+  }
+  if($("#prevS")) $("#prevS").onclick=()=>{readN--;render();window.scrollTo(0,0);};
+  if($("#nextS")) $("#nextS").onclick=()=>{readN++;render();window.scrollTo(0,0);};
+  bindCommon();
+}
+
+/* ---------- РАЗЛИЧЕНИЕ ---------- */
+function partners(n){
+  return Object.entries(st.conf).map(([k,v])=>[k.split("-").map(Number),v]).filter(([p])=>p.includes(n)).sort((a,b)=>b[1]-a[1]).map(([p])=>p[0]===n?p[1]:p[0]);
+}
+function candidates(n, P){
+  const pref = [...partners(n).slice(0,2), ...shuffle([n-1,n+1,n-2,n+2]).slice(0,2)];
+  const out = [];
+  for (const o of [...pref, ...shuffle(P)]) if (o!==n && P.includes(o) && !out.includes(o)) out.push(o);
+  return out;
+}
+function options(correct, n, cands, textOf){
+  const opts = [{text:correct, src:n, ok:true}];
+  for (const o of cands){ const t = textOf(o); if (t && !opts.some(x=>norm(x.text)===norm(t))) opts.push({text:t, src:o, ok:false}); if (opts.length>=4) break; }
+  return opts.length>=2 ? shuffle(opts) : null;
+}
+const QT = {
+  refrain(n,P){ return {n, tag:"Концовка", prompt:"Строфа начинается так:", quote:S[n-1].en[0], ask:"Какой строкой она заканчивается?",
+    opts:options(S[n-1].en[5], n, candidates(n,P), o=>S[o-1].en[5])}; },
+  next(n,P){ const i=rnd(0,4); return {n, tag:"Что дальше", prompt:`Строка ${i+1} из строфы ${n}:`, quote:S[n-1].en[i], ask:"Какая строка идёт следующей?",
+    opts:options(S[n-1].en[i+1], n, candidates(n,P), o=>S[o-1].en[i+1])}; },
+  which(n,P){ const i=rnd(1,4); const c=candidates(n,P).slice(0,3); if(!c.length) return null;
+    return {n, tag:"Откуда строка", prompt:"Из какой строфы эта строка?", quote:S[n-1].en[i], ask:"", ui:true,
+      opts:shuffle([n,...c]).map(o=>({text:`${o}. ${S[o-1].scene}`, src:o, ok:o===n}))}; },
+  bridge(n,P){ if(!P.includes(n+1)) return null; const m=n+1;
+    return {n:m, tag:"Стык", prompt:`Так заканчивается строфа ${n}:`, quote:S[n-1].en[4]+"\n"+S[n-1].en[5], ask:"С чего начинается следующая?",
+      opts:options(S[m-1].en[0], m, candidates(m,P).filter(o=>o!==n), o=>S[o-1].en[0])}; },
+  first(n,P){ return {n, tag:"Зачин", prompt:`Строфа ${n} — «${S[n-1].scene}».`, quote:"", ask:"Какая у неё первая строка?",
+    opts:options(S[n-1].en[0], n, candidates(n,P), o=>S[o-1].en[0])}; }
+};
+const QW = [["next",3],["refrain",2],["which",2],["bridge",2],["first",1]];
+function weight(n){ const s=stat(n); return 1 + 3*(s.bad+1)/(s.ok+s.bad+2) + (n<=st.known && sched(n).due<=day() ? 1 : 0) + (n===learning() ? 1.5 : 0); }
+function pickW(items, wf){ const ws=items.map(wf); let r=Math.random()*ws.reduce((a,b)=>a+b,0); for(let i=0;i<items.length;i++){ r-=ws[i]; if(r<=0) return items[i]; } return items[items.length-1]; }
+function makeQ(){
+  const P = pool();
+  for (let t=0;t<40;t++){
+    const n = pickW(P, weight), type = pickW(QW, x=>x[1])[0];
+    const q = QT[type](n, P);
+    if (q && q.opts) return q;
+  }
+  return null;
+}
+let D = null;
+function startDrill(){ D = {i:0, total:12, score:0, q:makeQ(), picked:null, misses:[]}; }
+function renderDrill(){
+  if (!D) startDrill();
+  if (!D.q){ app.innerHTML = `<div class="stack"><h2>Различение</h2><p class="lead">Для вопросов нужно хотя бы две строфы. Отметь в «Каркасе», сколько строф уже выучено, или включи новую.</p></div>`; return; }
+  if (D.i >= D.total) return renderDrillEnd();
+  const q = D.q, answered = D.picked!==null;
+  app.innerHTML = `<div class="stack">
+    <div class="row"><span class="muted">Вопрос ${D.i+1} из ${D.total}</span><span class="spacer"></span><span class="muted">верно: ${D.score}</span></div>
+    <div class="progress"><i style="width:${D.i/D.total*100}%"></i></div>
+    <div class="card stack">
+      <span class="tag">${q.tag}</span>
+      <p>${esc(q.prompt)}</p>
+      ${q.quote ? `<div class="quote">${esc(q.quote)}</div>` : ""}
+      ${q.ask ? `<p><b>${esc(q.ask)}</b></p>` : ""}
+      <div class="opts">${q.opts.map((o,i)=>{
+        let cls = ""; if (answered){ if(o.ok) cls="right"; else if(i===D.picked) cls="wrong"; }
+        const src = answered && !q.ui && (o.ok || i===D.picked) ? `<small>строфа ${o.src} · ${esc(S[o.src-1].scene)}</small>` : "";
+        return `<button class="opt ${q.ui?"ui":""} ${cls}" data-o="${i}" ${answered?"disabled":""}>${esc(o.text)}${src}</button>`; }).join("")}</div>
+      ${answered ? explainHTML(q) : ""}
+    </div>
+    <div class="row"><button class="ghost" id="restart">Начать раунд заново</button></div>
+  </div>`;
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(+b.dataset.o));
+  if ($("#nextQ")) { $("#nextQ").onclick = nextQ; $("#nextQ").focus(); }
+  $("#restart").onclick = ()=>{ startDrill(); render(); };
+  bindCommon();
+}
+function explainHTML(q){
+  const o = q.opts[D.picked], s = S[q.n-1];
+  if (o.ok) return `<div class="explain ok"><b class="t">Верно.</b><span>Строфа ${q.n} — ${esc(s.scene)}. Ключ: <span style="color:var(--lamp)">${esc(s.key)}</span>.</span><div><button class="primary" id="nextQ">Дальше</button></div></div>`;
+  const w = S[o.src-1];
+  return `<div class="explain no"><b class="t">Это из строфы ${o.src}.</b>
+    <span>Строфа ${o.src} — «${esc(w.scene)}», ключ <span style="color:var(--lamp)">${esc(w.key)}</span>, концовка «${esc(w.hint)}».</span>
+    <span>А нужна строфа ${q.n} — «${esc(s.scene)}», ключ <span style="color:var(--lamp)">${esc(s.key)}</span>, концовка «${esc(s.hint)}».</span>
+    <div class="row"><button class="primary" id="nextQ">Дальше</button><button data-build="${q.n}">Собрать ${q.n}</button></div></div>`;
+}
+function answer(i){
+  const q = D.q; D.picked = i; const o = q.opts[i];
+  if (o.ok){ D.score++; stat(q.n).ok++; }
+  else { stat(q.n).bad++; addConf(q.n, o.src); D.misses.push([q.n, o.src]); }
+  save(); renderDrill();
+}
+function nextQ(){ D.i++; D.picked=null; D.q=makeQ(); renderDrill(); window.scrollTo(0,0); }
+function renderDrillEnd(){
+  const weak = [...new Set(D.misses.map(m=>m[0]))];
+  app.innerHTML = `<div class="stack">
+    <h2>Раунд окончен</h2>
+    <div class="row" style="align-items:baseline;gap:12px"><span class="score">${D.score}/${D.total}</span><span class="muted">${D.score===D.total?"Ни одной ошибки — строфы хорошо разделены.":"Ошибки — это и есть тренировка: каждая пара путаницы теперь в «Каркасе»."}</span></div>
+    ${D.misses.length ? `<div class="stack" style="gap:6px"><h3>Где была путаница</h3>${D.misses.map(([a,b])=>`<div>нужна <b>${a}</b> («${esc(S[a-1].scene)}»), выбрана <b>${b}</b> («${esc(S[b-1].scene)}»)</div>`).join("")}</div>` : ""}
+    <div class="row"><button class="primary" id="again">Ещё раунд</button>${weak.slice(0,3).map(n=>`<button data-build="${n}">Собрать ${n}</button>`).join("")}</div>
+  </div>`;
+  $("#again").onclick = ()=>{ startDrill(); render(); };
+  bindCommon();
+}
+
+/* ---------- ВСПОМНИТЬ ---------- */
+const LEVELS = ["Текст","Половина слов","Первые буквы","Первое слово","Пусто"];
+let R = null;
+function startRecall(n){
+  const due = dueList();
+  n = n || due.sort((a,b)=>sched(a).due-sched(b).due)[0] || learning() || st.known;
+  const lv = Math.min(4, (st.s[n] && st.s[n].lvl!=null) ? st.s[n].lvl : (n<=st.known ? 3 : 1));
+  R = {n, level:lv, open:new Set()};
+}
+function cue(line, level, li){
+  if (level===0) return esc(line);
+  if (level===4) return `<span class="gap">· · · · · · ·</span>`;
+  let w = 0;
+  if (level===3){ const m = line.match(/^[“‘’]*[A-Za-z’']+[,!?;—]?/); return esc(m?m[0]:"") + ` <span class="gap">…</span>`; }
+  return esc(line).replace(/[A-Za-z][A-Za-z’']*/g, word=>{
+    w++;
+    if (level===1) return (w+li)%2===0 ? `<span class="gap">${"_".repeat(word.length)}</span>` : word;
+    return word[0] + `<span class="gap">${"_".repeat(word.length-1)}</span>`;
+  });
+}
+function renderRecall(){
+  if (!R) startRecall();
+  const {n, level} = R, s = S[n-1];
+  const prev = n>1 ? S[n-2] : null;
+  app.innerHTML = `<div class="stack">
+    ${stanzaChips(n,"rc")}
+    <div class="row"><h2>${n}. ${esc(s.scene)}</h2><span class="spacer"></span>${statusPill(n)}</div>
+    <div class="seg" role="group" aria-label="Подсказки">${LEVELS.map((l,i)=>`<button data-lv="${i}" aria-pressed="${i===level}">${l}</button>`).join("")}</div>
+    <div class="ctx">${prev?`<span>Строфа ${n-1} заканчивается:</span><span class="q">${esc(prev.en[5])}</span>`:`<span>Начало поэмы.</span>`}</div>
+    <p class="muted" style="font-size:14px">Произнеси строфу вслух целиком. Нажми на строку, чтобы проверить себя.</p>
+    <div class="card" style="padding:6px 18px">
+      ${s.en.map((l,i)=>{ const op = R.open.has(i); return `<button class="rline ${op?"open":""}" data-li="${i}"><span class="no">${i+1}</span><span class="tx">${op?esc(l):cue(l,level,i)}</span></button>`; }).join("")}
+    </div>
+    <div class="row"><button class="ghost" id="openAll">Показать всё</button><button class="ghost" id="closeAll">Скрыть</button></div>
+    <h3>Как получилось?</h3>
+    <div class="grades">
+      <button data-g="0">Не вспомнилось<small>повтор сегодня</small></button>
+      <button data-g="1">С подсказками<small>повтор скоро</small></button>
+      <button data-g="2" class="primary">Наизусть<small style="color:inherit;opacity:.8">интервал растёт</small></button>
+    </div>
+  </div>`;
+  app.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{ startRecall(+b.dataset.rc); render(); });
+  app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{ R.level=+b.dataset.lv; R.open.clear(); sched(R.n).lvl=R.level; save(); render(); });
+  app.querySelectorAll("[data-li]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.li; R.open.has(i)?R.open.delete(i):R.open.add(i); render(); });
+  $("#openAll").onclick=()=>{ R.open=new Set(range(0,5)); render(); };
+  $("#closeAll").onclick=()=>{ R.open.clear(); render(); };
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+}
+function grade(g){
+  const n = R.n, s = sched(n);
+  if (g===0){ s.iv=0; s.lapses++; stat(n).bad++; }
+  else if (g===1){ s.iv = Math.max(1, Math.round(s.iv*1.2)); stat(n).ok++; }
+  else { s.iv = s.iv<1 ? (R.level>=3?2:1) : Math.round(s.iv*2.4); stat(n).ok++; }
+  if (R.level<3 && g===2) s.iv = Math.min(s.iv, 1);
+  s.due = day() + s.iv; s.reps++;
+  let msg = n<=st.known ? `Строфа ${n}: следующий повтор ${inDays(s.iv)}.` : `Строфа ${n} засчитана.`;
+  if (g===2 && R.level<4){ s.lvl = R.level+1; msg += ` В следующий раз подсказок будет меньше.`; }
+  if (g===0 && R.level>0){ s.lvl = R.level-1; }
+  if (g===2 && R.level===4 && n===learning()){ msg += ` Строфа держится без подсказок — её можно отметить выученной в «Каркасе».`; }
+  save(); toast(msg);
+  const next = dueList().filter(x=>x!==n);
+  startRecall(next[0] || n); render(); window.scrollTo(0,0);
+}
+
+/* ---------- СЛОВА ---------- */
+function vocabPool(scope){
+  const ns = scope==="new" && learning() ? [learning()] : pool();
+  const out = [];
+  ns.forEach(n => S[n-1].vocab.forEach(([en,ru]) => out.push({en, ru, n})));
+  return out;
+}
+function wordLine(w){
+  const s = S[w.n-1];
+  const key = w.en.replace(/\(.*?\)/g,"").split("/")[0].trim().toLowerCase();
+  const stem = key.split(" ")[0].replace(/(e|ed|ing|s)$/,"").slice(0,5);
+  let i = s.en.findIndex(l => l.toLowerCase().includes(key));
+  if (i<0) i = s.en.findIndex(l => l.toLowerCase().includes(stem));
+  if (i<0) return {i:-1, html:""};
+  const re = new RegExp("(" + (s.en[i].toLowerCase().includes(key) ? key : stem).replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "[a-z’']*)", "i");
+  return {i, html: esc(s.en[i]).replace(re, '<mark class="rh">$1</mark>')};
+}
+function wstat(w){ st.w = st.w || {}; return st.w[w.en] || (st.w[w.en] = {ok:0, bad:0}); }
+let W = null, wScope = "all", wDir = "en";
+function makeWQ(){
+  const V = vocabPool(wScope);
+  if (V.length < 4) return null;
+  const w = pickW(V, x => { const t = wstat(x); return 1 + 3*(t.bad+1)/(t.ok+t.bad+2) - (W && W.q && W.q.w.en===x.en ? 10 : 0) + (t.ok+t.bad===0 ? 1 : 0); });
+  const field = wDir==="en" ? "ru" : "en";
+  const others = shuffle(V.filter(x => x.en!==w.en && x[field]!==w[field]));
+  const near = others.filter(x => Math.abs(x.n - w.n) <= 1).slice(0,2);
+  const rest = others.filter(x => !near.includes(x));
+  const opts = shuffle([w, ...near, ...rest].slice(0,4)).map(x => ({text:x[field], ok:x.en===w.en, w:x}));
+  return {w, opts};
+}
+function startWords(){ W = {i:0, total:12, score:0, q:null, picked:null, misses:[]}; W.q = makeWQ(); }
+function renderWords(){
+  if (!W) startWords();
+  const head = `
+    <div class="row">
+      <div class="seg" role="group" aria-label="Какие слова"><button data-ws="all" aria-pressed="${wScope==="all"}">Все выученные строфы</button>${learning()?`<button data-ws="new" aria-pressed="${wScope==="new"}">Только строфа ${learning()}</button>`:""}</div>
+      <div class="seg" role="group" aria-label="Направление"><button data-wd="en" aria-pressed="${wDir==="en"}">EN → RU</button><button data-wd="ru" aria-pressed="${wDir==="ru"}">RU → EN</button></div>
+    </div>`;
+  if (!W.q){
+    app.innerHTML = `<div class="stack">${head}<p class="lead">Для карточек нужно хотя бы четыре слова. Добавь строфы в «Каркасе».</p></div>`;
+    return bindWords();
+  }
+  if (W.i >= W.total){
+    app.innerHTML = `<div class="stack">${head}
+      <h2>Раунд окончен</h2>
+      <div class="row" style="align-items:baseline;gap:12px"><span class="score">${W.score}/${W.total}</span><span class="muted">${W.score===W.total?"Все слова на месте.":"Слова с ошибками будут попадаться чаще, пока не закрепятся."}</span></div>
+      ${W.misses.length?`<div class="vocab">${[...new Map(W.misses.map(w=>[w.en,w])).values()].map(w=>`<div><b>${esc(w.en)}</b> — ${esc(w.ru)} <span class="muted">· строфа ${w.n}</span></div>`).join("")}</div>`:""}
+      <div class="row"><button class="primary" id="wAgain">Ещё раунд</button></div></div>`;
+    $("#wAgain").onclick = ()=>{ startWords(); render(); };
+    return bindWords();
+  }
+  const {w, opts} = W.q, answered = W.picked!==null, line = wordLine(w);
+  const front = wDir==="en" ? w.en : w.ru;
+  app.innerHTML = `<div class="stack">${head}
+    <div class="row"><span class="muted">Карточка ${W.i+1} из ${W.total}</span><span class="spacer"></span><span class="muted">верно: ${W.score}</span></div>
+    <div class="progress"><i style="width:${W.i/W.total*100}%"></i></div>
+    <div class="card stack" style="align-items:stretch">
+      <span class="tag">Строфа ${w.n} · ${esc(S[w.n-1].scene)}</span>
+      <div class="wcard ${wDir==="en"?"en":""}">${esc(front)}</div>
+      ${wDir==="en" && HAS_TTS ? `<div><button class="ghost" id="wSay">▶&#xFE0E; Произношение</button></div>` : ""}
+      <p><b>${wDir==="en" ? "Выбери перевод" : "Как это по-английски?"}</b></p>
+      <div class="opts">${opts.map((o,i)=>{
+        let cls=""; if(answered){ if(o.ok) cls="right"; else if(i===W.picked) cls="wrong"; }
+        return `<button class="opt ${wDir==="en"?"ui":""} ${cls}" data-wo="${i}" ${answered?"disabled":""}>${esc(o.text)}</button>`; }).join("")}</div>
+      ${answered ? `<div class="explain ${opts[W.picked].ok?"ok":"no"}">
+        <b class="t">${opts[W.picked].ok ? "Верно." : "Не то."}</b>
+        <span><b style="font-family:var(--f-poem);font-style:italic;font-size:19px">${esc(w.en)}</b> — ${esc(w.ru)}</span>
+        ${line.i>=0 ? `<span class="muted">Строфа ${w.n}, строка ${line.i+1}:</span><div class="quote" style="font-size:19px">${line.html}</div><span class="muted" style="font-style:italic">${esc(S[w.n-1].ru[line.i])}</span>` : ""}
+        <div><button class="primary" id="wNext">Дальше</button></div></div>` : ""}
+    </div></div>`;
+  app.querySelectorAll("[data-wo]").forEach(b=>b.onclick=()=>{
+    W.picked = +b.dataset.wo; const o = opts[W.picked];
+    if (o.ok){ W.score++; wstat(w).ok++; } else { wstat(w).bad++; W.misses.push(w); }
+    save(); renderWords();
+  });
+  if ($("#wSay")) $("#wSay").onclick = ()=>speak(w.en.replace(/\(.*?\)/g,""));
+  if ($("#wNext")){ $("#wNext").onclick = ()=>{ W.i++; W.picked=null; W.q=makeWQ(); renderWords(); window.scrollTo(0,0); }; $("#wNext").focus(); }
+  bindWords();
+}
+function bindWords(){
+  app.querySelectorAll("[data-ws]").forEach(b=>b.onclick=()=>{ wScope=b.dataset.ws; startWords(); render(); });
+  app.querySelectorAll("[data-wd]").forEach(b=>b.onclick=()=>{ wDir=b.dataset.wd; startWords(); render(); });
+}
+
+/* ---------- СОБРАТЬ ---------- */
+let B = null;
+function startBuild(n){
+  n = n || learning() || st.known;
+  const P = pool().length>1 ? pool() : range(1, Math.min(N, 4));
+  const own = S[n-1].en.map((t,i)=>({t, n, i}));
+  const intr = [];
+  for (const o of candidates(n, P.includes(n)?P:[...P,n])){
+    const i = rnd(1,5), t = S[o-1].en[i];
+    if (![...own,...intr].some(x=>norm(x.t)===norm(t))) intr.push({t, n:o, i});
+    if (intr.length>=2) break;
+  }
+  B = {n, items:shuffle([...own, ...intr]), placed:0, errors:0, rejected:new Set(), msg:"", cls:"", shake:-1, done:false};
+}
+function renderBuild(){
+  if (!B) startBuild();
+  const s = S[B.n-1];
+  app.innerHTML = `<div class="stack">
+    ${stanzaChips(B.n,"bd")}
+    <div class="row"><h2>Собрать строфу ${B.n}</h2><span class="spacer"></span><span class="muted">ошибок: ${B.errors}</span></div>
+    <p class="lead">${esc(s.scene)}. Нажимай строки по порядку. Среди них есть две чужие — из строф, с которыми эту легко спутать.</p>
+    <div class="slots">${range(0,5).map(i=>i<B.placed?`<div class="slot">${hl(B.n,s.en[i])}</div>`:`<div class="slot empty">строка ${i+1}</div>`).join("")}</div>
+    <div class="msg ${B.cls}" aria-live="polite">${B.msg}</div>
+    ${B.done ? `<div class="row"><button class="primary" id="bAgain">Ещё раз</button>${B.n<pool().length?`<button id="bNext">Строфа ${B.n+1}</button>`:""}<button data-recall="${B.n}">Вспомнить без подсказок</button></div>` :
+    `<div class="bank">${B.items.map((it,k)=> (it.n===B.n && it.i<B.placed) ? "" :
+      `<button data-k="${k}" class="${B.rejected.has(k)?"rejected":""} ${B.shake===k?"shake":""}" ${B.rejected.has(k)?"disabled":""}>${esc(it.t)}</button>`).join("")}</div>`}
+  </div>`;
+  app.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>{ startBuild(+b.dataset.bd); render(); });
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>pickLine(+b.dataset.k));
+  if ($("#bAgain")) $("#bAgain").onclick=()=>{ startBuild(B.n); render(); };
+  if ($("#bNext")) $("#bNext").onclick=()=>{ startBuild(B.n+1); render(); };
+  bindCommon();
+}
+function pickLine(k){
+  const it = B.items[k];
+  B.shake = -1;
+  if (it.n===B.n && it.i===B.placed){
+    B.placed++; B.msg=""; B.cls="";
+    if (B.placed===6){
+      B.done = true; B.cls = B.errors?"no":"ok";
+      B.msg = B.errors ? `Собрано, ошибок: ${B.errors}. Собери ещё раз — цель без ошибок.` : "Без единой ошибки. Теперь попробуй вспомнить её без подсказок.";
+      B.errors ? stat(B.n).bad++ : stat(B.n).ok++; save();
+    }
+  } else if (it.n===B.n){
+    B.errors++; B.shake=k; B.cls="no";
+    B.msg = it.i>B.placed ? `Эта строка отсюда, но она ${it.i+1}-я. Сейчас нужна ${B.placed+1}-я.` : "";
+  } else {
+    B.errors++; B.rejected.add(k); B.shake=k; B.cls="no";
+    B.msg = `Чужая строка — из строфы ${it.n} («${esc(S[it.n-1].scene)}»).`;
+    addConf(B.n, it.n); save();
+  }
+  render();
+}
+
+function isDark(){ return st.look ? st.look==="dark" : (document.documentElement.dataset.theme ? document.documentElement.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches); }
+function applyLook(){
+  if (st.look) document.documentElement.dataset.look = st.look; else delete document.documentElement.dataset.look;
+  $("#lookBtn").innerHTML = isDark() ? "☀&#xFE0E; Светлая" : "☾&#xFE0E; Тёмная";
+}
+$("#lookBtn").onclick = ()=>{ st.look = isDark() ? "light" : "dark"; save(); applyLook(); };
+applyLook();
+route();
+</script>
+
+</body>
+</html>
